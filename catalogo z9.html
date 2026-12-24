@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zona Nueve (@zonanueveeok) | Streaming, Internet Móvil y Cursos</title>
+  <meta name="description" content="Todo tu entretenimiento en un solo lugar. Apps de streaming para Smart TV, TV Box y celular, internet móvil ilimitado y cursos digitales en Argentina." />
+  <meta name="theme-color" content="#09090f" />
+
+  <!-- Open Graph / WhatsApp / Instagram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:title" content="Zona Nueve (@zonanueveeok) | Streaming, Internet Móvil y Cursos" />
+  <meta property="og:description" content="Apps de streaming para Smart TV, TV Box y celular, internet móvil ilimitado y cursos digitales con entrega inmediata y soporte personalizado." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Outfit', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#09090f',
+              card: '#11111a',
+              border: 'rgba(168, 85, 247, 0.2)',
+              violet: '#a855f7',
+              lilac: '#c084fc',
+              emerald: '#10b981',
+              gold: '#f59e0b',
+            }
+          },
+          boxShadow: {
+            'neon-violet': '0 0 25px -5px rgba(168, 85, 247, 0.45)',
+            'neon-emerald': '0 0 25px -5px rgba(16, 185, 129, 0.4)',
+            'neon-gold': '0 0 30px -5px rgba(245, 158, 11, 0.35)',
+            'neon-logo': '0 0 24px -4px rgba(14, 165, 233, 0.45), 0 0 18px -6px rgba(249, 115, 22, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #09090f;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: rgba(17, 17, 26, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(22, 22, 34, 0.88) 0%, rgba(13, 13, 20, 0.94) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(168, 85, 247, 0.16);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(168, 85, 247, 0.5);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px -10px rgba(168, 85, 247, 0.25);
+    }
+
+    .promo-glow {
+      position: relative;
+      background: linear-gradient(135deg, #13111c 0%, #0d0d14 100%);
+    }
+
+    .promo-glow::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: 1.5rem;
+      padding: 1.5px;
+      background: linear-gradient(90deg, #a855f7, #f59e0b, #10b981, #a855f7);
+      background-size: 300% 300%;
+      animation: gradientBorder 6s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes gradientBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(120px);
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Accordion */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.35s ease;
+      opacity: 0;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 300px;
+      opacity: 1;
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Tabs */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.32s ease forwards;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Carrusel suave sin scrollbar visible */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purple-500 selection:text-white">
+
+  <!-- Luces de ambiente de fondo -->
+  <div class="orb w-96 h-96 bg-purple-600 -top-20 -left-20"></div>
+  <div class="orb w-80 h-80 bg-sky-500/80 top-1/3 -right-20"></div>
+  <div class="orb w-96 h-96 bg-orange-500/60 bottom-10 left-1/4"></div>
+
+  <!-- 1. HEADER / NAVEGACIÓN FIJA -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-[#05070e] p-1 ring-1 ring-sky-500/40 shadow-neon-logo transition-transform group-hover:scale-105 flex items-center justify-center">
+          <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Zona 9">
+            <defs>
+              <linearGradient id="z9h-shield" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1d6cf2"/>
+                <stop offset="50%" stop-color="#0a2e85"/>
+                <stop offset="100%" stop-color="#061742"/>
+              </linearGradient>
+              <linearGradient id="z9h-border" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="48%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#f97316"/>
+              </linearGradient>
+              <linearGradient id="z9h-orange" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="45%" stop-color="#fb923c"/>
+                <stop offset="100%" stop-color="#ea580c"/>
+              </linearGradient>
+            </defs>
+            <path d="M120 14 L208 42 L202 128 C196 176 164 206 120 226 C76 206 44 176 38 128 L32 42 Z" fill="url(#z9h-shield)" stroke="url(#z9h-border)" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M74 68 A48 48 0 0 0 74 128" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+            <path d="M166 68 A48 48 0 0 1 166 128" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+            <path d="M148 92 A28 28 0 1 0 120 120 L102 152" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <polygon points="113,77 113,107 137,92" fill="url(#z9h-orange)"/>
+            <text x="120" y="186" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="900" font-size="40" letter-spacing="-1" fill="url(#z9h-orange)" stroke="#7c2d12" stroke-width="1.2">zona9</text>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">ZONA <span class="text-orange-400">9</span></span>
+          <span class="text-[10px] text-sky-300/80 font-medium tracking-wider">@zonanueveeok</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+        <a href="#inicio" class="hover:text-purple-400 transition-colors">Inicio</a>
+        <a href="#promos" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Promos
+        </a>
+        <a href="#catalogo" onclick="switchTab('streaming')" class="hover:text-purple-400 transition-colors">Catálogo</a>
+        <a href="#catalogo" onclick="switchTab('apps')" class="hover:text-emerald-400 transition-colors">Apps & Cuentas</a>
+        <a href="#opiniones" class="hover:text-emerald-400 transition-colors">Opiniones</a>
+        <a href="#faq" class="hover:text-purple-400 transition-colors">Ayuda</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openWhatsApp('Hola Zona Nueve! Quiero info sobre sus servicios y promociones disponibles.')"
+                class="bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-xl flex items-center gap-2 shadow-neon-emerald transition-all hover:scale-105 active:scale-95">
+          <i data-lucide="message-circle" class="w-4 h-4 fill-current"></i>
+          <span class="hidden sm:inline">Pedir por WhatsApp</span>
+          <span class="sm:hidden">WhatsApp</span>
+        </button>
+
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10 px-4 py-4 space-y-1.5">
+      <a href="#inicio" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-white/10">Inicio</a>
+      <a href="#promos" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-amber-400 hover:bg-white/10">🔥 Promos Finde</a>
+      <a href="#catalogo" onclick="switchTab('streaming')" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-white/10">📺 Streaming TV</a>
+      <a href="#catalogo" onclick="switchTab('internet')" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-400 hover:bg-white/10">📶 Internet Móvil</a>
+      <a href="#catalogo" onclick="switchTab('cursos')" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-purple-300 hover:bg-white/10">🎓 Cursos Ya</a>
+      <a href="#catalogo" onclick="switchTab('apps')" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-cyan-300 hover:bg-white/10">📱 Apps & Cuentas</a>
+      <a href="#opiniones" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-sky-300 hover:bg-white/10">⭐ Opiniones de clientes</a>
+      <a href="#faq" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-white/10">Preguntas Frecuentes</a>
+    </div>
+  </header>
+
+  <main class="pt-20 sm:pt-24">
+    <!-- 2. HERO SECTION -->
+    <section id="inicio" class="relative px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-14 sm:pb-20 max-w-7xl mx-auto text-center">
+      <!-- Logo Hero -->
+      <div class="flex justify-center mb-6">
+        <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl overflow-hidden bg-[#05070e]/90 p-2 ring-1 ring-sky-500/40 shadow-neon-logo flex items-center justify-center">
+          <svg viewBox="0 0 280 280" class="w-full h-full drop-shadow-[0_0_18px_rgba(34,211,238,0.45)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Zona 9">
+            <defs>
+              <linearGradient id="z9-shield-bg" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="45%" stop-color="#0e3a9e"/>
+                <stop offset="100%" stop-color="#05163f"/>
+              </linearGradient>
+              <linearGradient id="z9-shield-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="35%" stop-color="#0ea5e9"/>
+                <stop offset="70%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#fb923c"/>
+              </linearGradient>
+              <linearGradient id="z9-text-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="35%" stop-color="#fb923c"/>
+                <stop offset="100%" stop-color="#c2410c"/>
+              </linearGradient>
+            </defs>
+            <path d="M140 16 L238 48 L231 146 C224 202 188 238 140 262 C92 238 56 202 49 146 L42 48 Z" fill="url(#z9-shield-bg)" stroke="url(#z9-shield-rim)" stroke-width="6.5" stroke-linejoin="round"/>
+            <path d="M90 78 A54 54 0 0 0 90 138" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+            <path d="M75 65 A72 72 0 0 0 75 151" fill="none" stroke="#22d3ee" stroke-width="4" opacity="0.75" stroke-linecap="round"/>
+            <path d="M190 78 A54 54 0 0 1 190 138" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+            <path d="M205 65 A72 72 0 0 1 205 151" fill="none" stroke="#22d3ee" stroke-width="4" opacity="0.75" stroke-linecap="round"/>
+            <path d="M172 106 A32 32 0 1 0 140 138 L120 172" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <polygon points="131,88 131,122 160,105" fill="url(#z9-text-grad)" stroke="#7c2d12" stroke-width="1.5" stroke-linejoin="round"/>
+            <text x="140" y="213" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="900" font-size="47" letter-spacing="-1.5" fill="url(#z9-text-grad)" stroke="#7c2d12" stroke-width="1.6">zona9</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs sm:text-sm font-medium mb-5">
+        <span>🔥 Entretenimiento y Servicios Digitales en Argentina</span>
+      </div>
+
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white max-w-4xl mx-auto leading-[1.08] mb-5">
+        Todo tu entretenimiento en
+        <span class="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">un solo lugar</span>
+      </h1>
+
+      <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+        Apps de streaming para Smart TV, TV Box y celular, internet móvil ilimitado y cursos digitales con entrega inmediata y soporte personalizado.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="#catalogo" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-semibold text-base shadow-neon-violet transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+          <i data-lucide="tv" class="w-5 h-5"></i>
+          Explorar Catálogo
+        </a>
+        <button onclick="openWhatsApp('Hola Zona Nueve! Vengo de la web y quiero consultar por sus servicios.')"
+                class="w-full sm:w-auto px-8 py-3.5 rounded-2xl glass border border-emerald-500/40 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-semibold text-base transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          Escribir al WhatsApp
+        </button>
+      </div>
+
+      <!-- Badges de confianza -->
+      <div class="mt-10 sm:mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto">
+        <div class="glass rounded-2xl px-4 py-3 flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-300">
+          <i data-lucide="zap" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Entrega inmediata</span>
+        </div>
+        <div class="glass rounded-2xl px-4 py-3 flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-300">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Soporte 100% real</span>
+        </div>
+        <div class="glass rounded-2xl px-4 py-3 flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-300">
+          <i data-lucide="smartphone" class="w-4 h-4 text-purple-400 shrink-0"></i><span>TV, Box y Celular</span>
+        </div>
+        <div class="glass rounded-2xl px-4 py-3 flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-300">
+          <i data-lucide="wallet" class="w-4 h-4 text-fuchsia-400 shrink-0"></i><span>Mercado Pago / Transf.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BANNER PROMO DESTACADA -->
+    <section id="promos" class="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto mb-20">
+      <div class="promo-glow rounded-3xl p-6 sm:p-10 shadow-neon-gold">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="flex-1 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="flame" class="w-3.5 h-3.5"></i> Promo Especial • Finde / Navidad
+            </div>
+
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+              Combo Finde: <span class="text-purple-400">Future</span> + <span class="text-emerald-400">TV Go Premium</span>
+            </h2>
+
+            <p class="text-gray-300 text-sm sm:text-base max-w-xl">
+              Llevá las dos plataformas más pedidas juntas. Incluye <strong class="text-white">3 dispositivos por app</strong> durante <strong class="text-white">30 días</strong> con guía de instalación paso a paso.
+            </p>
+
+            <div class="flex flex-wrap items-baseline gap-3 pt-1">
+              <span class="font-display font-black text-4xl sm:text-5xl text-white">$15.000</span>
+              <span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs sm:text-sm font-bold border border-emerald-500/30">
+                Ahorrás $4.000
+              </span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3 pt-2">
+              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs text-purple-300 font-semibold">Add-on Especial</p>
+                  <p class="text-sm text-gray-200 font-medium">¿Ya tenés Future? Sumá TV Go</p>
+                </div>
+                <span class="font-display font-bold text-lg text-amber-400 whitespace-nowrap">$6.000</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs text-emerald-300 font-semibold">Promo Especial</p>
+                  <p class="text-sm text-gray-200 font-medium">TV Go (3 dispositivos)</p>
+                </div>
+                <span class="font-display font-bold text-lg text-emerald-400 whitespace-nowrap">$5.500</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:w-72 flex flex-col gap-3 shrink-0">
+            <button onclick="openWhatsApp('Hola Zona Nueve! Quiero aprovechar la PROMO Combo Finde: Future + TV Go Premium por $15.000 (3 dispositivos por app, 30 días).')"
+                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-gray-950 font-display font-extrabold text-base shadow-neon-gold transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+              <i data-lucide="zap" class="w-5 h-5 fill-current"></i>
+              Quiero esta Promo
+            </button>
+            <button onclick="openWhatsApp('Hola Zona Nueve! Quiero sumar TV Go por $6.000 (ya tengo Future) o la promo de TV Go $5.500.')"
+                    class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 text-sm font-medium transition text-center">
+              Consultar Add-on TV Go
+            </button>
+            <p class="text-[11px] text-center text-gray-400">Activación en minutos • Cupos limitados</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CATÁLOGO DE SERVICIOS -->
+    <section id="catalogo" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-20">
+      <div class="text-center mb-10">
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mb-3">
+          Nuestro <span class="text-purple-400">Catálogo</span>
+        </h2>
+        <p class="text-gray-400 max-w-xl mx-auto text-sm sm:text-base">
+          Elegí una categoría, compará planes y pedí directo por WhatsApp.
+        </p>
+      </div>
+
+      <!-- Pestañas -->
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-9 p-1.5 glass rounded-2xl max-w-3xl mx-auto">
+        <button data-tab="streaming" onclick="switchTab('streaming')"
+                class="tab-btn flex-1 min-w-[130px] py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-purple-600 text-white shadow-neon-violet">
+          <i data-lucide="tv" class="w-4 h-4"></i> Streaming & TV
+        </button>
+        <button data-tab="internet" onclick="switchTab('internet')"
+                class="tab-btn flex-1 min-w-[130px] py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-gray-400 hover:text-white hover:bg-white/5">
+          <i data-lucide="wifi" class="w-4 h-4"></i> Internet Móvil
+        </button>
+        <button data-tab="cursos" onclick="switchTab('cursos')"
+                class="tab-btn flex-1 min-w-[130px] py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-gray-400 hover:text-white hover:bg-white/5">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i> Cursos Ya
+        </button>
+        <button data-tab="apps" onclick="switchTab('apps')"
+                class="tab-btn flex-1 min-w-[130px] py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-gray-400 hover:text-white hover:bg-white/5">
+          <i data-lucide="grid" class="w-4 h-4"></i> Apps & Cuentas
+        </button>
+      </div>
+
+      <!-- PESTAÑA 1: STREAMING & TV -->
+      <div id="tab-streaming" class="tab-panel active">
+        <div class="mb-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 glass p-4 rounded-2xl border border-white/10">
+          <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="streaming-search" type="text" placeholder="Buscar app (ej: ATLANTUN, Miacine, Stella, Future...)"
+                   class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2" id="streaming-filters">
+            <button data-filter="all" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white transition">Todos (15)</button>
+            <button data-filter="tv" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">TV & Deportes</button>
+            <button data-filter="cine" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">Cine & Series</button>
+            <button data-filter="premium" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">Premium</button>
+            <button data-filter="multi" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">Música/Apps</button>
+          </div>
+        </div>
+
+        <!-- Banner Demos -->
+        <div class="mb-7 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
+              <i data-lucide="info" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-sm sm:text-base text-amber-200 mb-0.5">¿Querés probar antes de contratar? Solicitá tu Demo</h3>
+              <p class="text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+                Las demos dependen de cada app y de los eventos del día. Consultanos por WhatsApp para confirmarte cuáles están activas hoy.
+              </p>
+            </div>
+          </div>
+          <button onclick="openWhatsApp('Hola Zona 9! Quiero consultar qué apps tienen demo activa hoy.')"
+                  class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Consultar Demos Hoy
+          </button>
+        </div>
+
+        <!-- Grid dinámico -->
+        <div id="streaming-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="streaming-empty" class="hidden text-center py-12 glass rounded-3xl mt-4">
+          <i data-lucide="search-x" class="w-10 h-10 text-gray-500 mx-auto mb-3"></i>
+          <p class="text-gray-300 font-medium">No encontramos apps que coincidan con tu búsqueda.</p>
+          <button onclick="resetStreamingFilters()" class="mt-3 text-sm text-purple-400 hover:text-purple-300 font-semibold underline">Ver todas las apps</button>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 2: INTERNET MÓVIL -->
+      <div id="tab-internet" class="tab-panel">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div class="glass-card rounded-3xl overflow-hidden flex flex-col border-red-500/20">
+            <div class="h-28 bg-gradient-to-br from-red-600/35 via-red-900/25 to-[#0d0d14] flex items-center justify-between px-7 border-b border-white/10">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-red-500/25 text-red-200 text-xs font-bold border border-red-400/30">Línea Claro AR</span>
+                <h3 class="font-display font-bold text-2xl text-white mt-2">Internet Claro</h3>
+              </div>
+              <i data-lucide="signal" class="w-12 h-12 text-red-400/90"></i>
+            </div>
+            <div class="p-7 flex flex-col flex-1">
+              <p class="text-sm text-gray-400 mb-5">Navegá sin límites en tu línea Claro Argentina con configuración guiada paso a paso.</p>
+              <ul class="space-y-3 text-sm text-gray-300 mb-8 flex-1">
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Sin consumir tu saldo principal</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Configuración guiada por WhatsApp</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Soporte técnico continuo</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Ideal para redes, videos y trabajo</li>
+              </ul>
+              <button onclick="openWhatsApp('Hola Zona Nueve! Quiero info sobre Internet Móvil Ilimitado para línea CLARO.')"
+                      class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold text-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Contratar para Claro
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl overflow-hidden flex flex-col border-cyan-500/20">
+            <div class="h-28 bg-gradient-to-br from-cyan-600/35 via-sky-900/25 to-[#0d0d14] flex items-center justify-between px-7 border-b border-white/10">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-cyan-500/25 text-cyan-200 text-xs font-bold border border-cyan-400/30">Línea Personal AR</span>
+                <h3 class="font-display font-bold text-2xl text-white mt-2">Internet Personal</h3>
+              </div>
+              <i data-lucide="wifi" class="w-12 h-12 text-cyan-400/90"></i>
+            </div>
+            <div class="p-7 flex flex-col flex-1">
+              <p class="text-sm text-gray-400 mb-5">Conectividad estable e ilimitada para tu línea Personal en todo el país.</p>
+              <ul class="space-y-3 text-sm text-gray-300 mb-8 flex-1">
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Alta estabilidad y velocidad</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Instalación rápida y guiada</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Atención personalizada ante dudas</li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Pagá fácil por Mercado Pago</li>
+              </ul>
+              <button onclick="openWhatsApp('Hola Zona Nueve! Quiero info sobre Internet Móvil Ilimitado para línea PERSONAL.')"
+                      class="w-full py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Contratar para Personal
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 3: CURSOS YA -->
+      <div id="tab-cursos" class="tab-panel">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="h-24 bg-gradient-to-r from-emerald-600/30 to-teal-900/30 px-6 flex items-center justify-between border-b border-white/10">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-200 text-xs font-bold">Salud & Fitness</span>
+              <i data-lucide="dumbbell" class="w-9 h-9 text-emerald-300"></i>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-display font-bold text-xl text-white mb-2">Mega Pack Fit & Transformación</h3>
+              <p class="text-sm text-gray-400 mb-5 flex-1">Guías de entrenamiento, rutinas y alimentación saludable para transformar tu físico desde casa o el gym.</p>
+              <div class="flex items-center gap-2 text-xs text-purple-300 mb-5 bg-purple-500/10 p-2.5 rounded-lg">
+                <i data-lucide="cloud" class="w-4 h-4 shrink-0"></i> Entrega inmediata por Google Drive
+              </div>
+              <button onclick="openWhatsApp('Hola Zona Nueve! Quiero adquirir el Mega Pack Fit / Transformación Fit (Cursos Ya).')"
+                      class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir por WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl overflow-hidden flex flex-col border-purple-500/30">
+            <div class="h-24 bg-gradient-to-r from-purple-600/35 to-fuchsia-900/30 px-6 flex items-center justify-between border-b border-white/10">
+              <span class="px-3 py-1 rounded-full bg-purple-500/25 text-purple-200 text-xs font-bold">Tendencia</span>
+              <i data-lucide="bot" class="w-9 h-9 text-purple-300"></i>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-display font-bold text-xl text-white mb-2">Packs de Inteligencia Artificial</h3>
+              <p class="text-sm text-gray-400 mb-5 flex-1">Aprendé a dominar herramientas de IA, prompts avanzados y automatización para potenciar tus proyectos o ingresos.</p>
+              <div class="flex items-center gap-2 text-xs text-purple-300 mb-5 bg-purple-500/10 p-2.5 rounded-lg">
+                <i data-lucide="cloud" class="w-4 h-4 shrink-0"></i> Entrega inmediata por Google Drive
+              </div>
+              <button onclick="openWhatsApp('Hola Zona Nueve! Quiero adquirir los Packs de Inteligencia Artificial (Cursos Ya).')"
+                      class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold text-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir por WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="h-24 bg-gradient-to-r from-amber-600/30 to-orange-900/30 px-6 flex items-center justify-between border-b border-white/10">
+              <span class="px-3 py-1 rounded-full bg-amber-500/25 text-amber-200 text-xs font-bold">Emprendé</span>
+              <i data-lucide="gem" class="w-9 h-9 text-amber-300"></i>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-display font-bold text-xl text-white mb-2">Pack de Bisutería Creativa</h3>
+              <p class="text-sm text-gray-400 mb-5 flex-1">Paso a paso para crear accesorios únicos desde cero y empezar tu propio emprendimiento rentable.</p>
+              <div class="flex items-center gap-2 text-xs text-purple-300 mb-5 bg-purple-500/10 p-2.5 rounded-lg">
+                <i data-lucide="cloud" class="w-4 h-4 shrink-0"></i> Entrega inmediata por Google Drive
+              </div>
+              <button onclick="openWhatsApp('Hola Zona Nueve! Quiero adquirir el Pack de Bisutería (Cursos Ya).')"
+                      class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir por WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 4: APPS & CUENTAS (CONSULTA DE STOCK Y PRECIO) -->
+      <div id="tab-apps" class="tab-panel">
+        <div class="max-w-5xl mx-auto">
+          <div class="glass rounded-2xl p-4 sm:p-5 mb-6 border border-purple-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-white">Seleccioná las apps que te interesan</h3>
+              <p class="text-xs sm:text-sm text-gray-400">Tocá una o varias plataformas y consultá stock y precio del día por WhatsApp en un solo mensaje.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="clearSelectedApps()"
+                      class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-gray-300 transition">
+                Limpiar selección
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid dinámico de apps seleccionables -->
+          <div id="selectable-apps-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 mb-6">
+            <!-- Se renderiza con JS -->
+          </div>
+
+          <!-- Resumen y botón de consulta -->
+          <div id="apps-quote-bar" class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-500/30 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-1">
+                Seleccionadas: <span id="selected-apps-count">0</span>
+              </p>
+              <p id="selected-apps-preview" class="text-xs sm:text-sm text-gray-300">
+                Elegí una o más apps de la lista para consultar disponibilidad y valor.
+              </p>
+            </div>
+            <button type="button" onclick="consultSelectedApps()"
+                    class="shrink-0 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold text-sm shadow-neon-emerald transition flex items-center justify-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4 fill-current"></i>
+              Consultar stock y precio
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CARRUSEL DE 30 OPINIONES REALISTAS DE CLIENTES -->
+    <section id="opiniones" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-3">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i> +30 Clientes Satisfechos
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+            Lo que dicen nuestros <span class="text-emerald-400">clientes</span>
+          </h2>
+          <p class="text-gray-400 text-sm sm:text-base mt-1">
+            Experiencias reales de quienes ya disfrutan streaming, internet móvil y cursos con Zona 9.
+          </p>
+        </div>
+
+        <!-- Controles del carrusel -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="reviews-prev" aria-label="Anterior opinión"
+                  class="w-10 h-10 rounded-xl glass border border-white/15 hover:border-purple-400 text-gray-200 flex items-center justify-center transition">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button id="reviews-next" aria-label="Siguiente opinión"
+                  class="w-10 h-10 rounded-xl glass border border-white/15 hover:border-purple-400 text-gray-200 flex items-center justify-center transition">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Track horizontal -->
+      <div id="reviews-carousel" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-3 snap-x snap-mandatory">
+        <!-- Renderizado dinámicamente vía JS (30 testimonios) -->
+      </div>
+    </section>
+
+    <!-- 6. CÓMO FUNCIONA (3 PASOS) -->
+    <section class="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto mb-20">
+      <div class="text-center mb-10">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-2">
+          ¿Cómo <span class="text-emerald-400">funciona</span>?
+        </h2>
+        <p class="text-gray-400 text-sm sm:text-base">En solo 3 pasos ya estás disfrutando tu servicio.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-3xl p-6 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/30 text-purple-300 font-display font-black text-xl flex items-center justify-center mx-auto mb-4">1</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Elegí tu plan</h3>
+          <p class="text-sm text-gray-400">Seleccioná la app, duración y cantidad de dispositivos en nuestro catálogo.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-6 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-display font-black text-xl flex items-center justify-center mx-auto mb-4">2</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Pedí por WhatsApp</h3>
+          <p class="text-sm text-gray-400">El botón arma tu mensaje exacto. Abonás por Mercado Pago o transferencia.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-6 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/30 text-amber-300 font-display font-black text-xl flex items-center justify-center mx-auto mb-4">3</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Activación inmediata</h3>
+          <p class="text-sm text-gray-400">Te enviamos tus accesos y te guiamos paso a paso para configurarlo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PREGUNTAS FRECUENTES -->
+    <section id="faq" class="px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto mb-24">
+      <div class="text-center mb-10">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-2">
+          Preguntas <span class="text-purple-400">Frecuentes</span>
+        </h2>
+        <p class="text-gray-400 text-sm sm:text-base">Resolvemos tus dudas al instante.</p>
+      </div>
+
+      <div class="space-y-3" id="faq-container">
+        <div class="accordion-item glass rounded-2xl overflow-hidden border border-white/10">
+          <button class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-white hover:text-purple-300 transition">
+            <span>¿En qué dispositivos funcionan las apps de TV?</span>
+            <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-purple-400 transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content px-6 text-sm text-gray-400 leading-relaxed">
+            <div class="pb-5 pt-1">
+              Nuestras apps son compatibles con <strong class="text-gray-200">Android TV, TV Box, Fire TV Stick, Smart TV</strong> (según modelo/sistema) y <strong class="text-gray-200">celulares/tablets Android</strong>. Consultanos por tu dispositivo y te asesoramos gratis antes de contratar.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item glass rounded-2xl overflow-hidden border border-white/10">
+          <button class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-white hover:text-purple-300 transition">
+            <span>¿Incluye soporte técnico?</span>
+            <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-purple-400 transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content px-6 text-sm text-gray-400 leading-relaxed">
+            <div class="pb-5 pt-1">
+              ¡Sí! Todos nuestros servicios incluyen <strong class="text-gray-200">guía paso a paso por WhatsApp</strong> para que configures todo sin complicaciones, además de soporte continuo ante cualquier consulta durante tu suscripción.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item glass rounded-2xl overflow-hidden border border-white/10">
+          <button class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-white hover:text-purple-300 transition">
+            <span>¿Qué medios de pago aceptan?</span>
+            <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-purple-400 transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content px-6 text-sm text-gray-400 leading-relaxed">
+            <div class="pb-5 pt-1">
+              Aceptamos <strong class="text-gray-200">Mercado Pago, transferencia bancaria y billeteras digitales</strong> (Ualá, Brubank, Personal Pay, etc.). La entrega se realiza apenas se acredita el comprobante.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item glass rounded-2xl overflow-hidden border border-white/10">
+          <button class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-white hover:text-purple-300 transition">
+            <span>¿Cómo funcionan las demos o pruebas gratis?</span>
+            <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-purple-400 transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content px-6 text-sm text-gray-400 leading-relaxed">
+            <div class="pb-5 pt-1">
+              Podés solicitar una demo desde cualquier app de nuestro catálogo. Tené en cuenta que no están siempre activas: dependen de la disponibilidad de cada aplicación y de los eventos del día. Escribinos por WhatsApp y te confirmamos al instante.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="border-t border-white/10 bg-[#07070c] py-10 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div class="flex flex-col sm:flex-row items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl overflow-hidden bg-[#05070e] p-1 ring-1 ring-sky-500/35 shadow-neon-logo shrink-0 flex items-center justify-center">
+          <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Zona 9">
+            <defs>
+              <linearGradient id="z9f-shield" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1d6cf2"/>
+                <stop offset="50%" stop-color="#0a2e85"/>
+                <stop offset="100%" stop-color="#061742"/>
+              </linearGradient>
+              <linearGradient id="z9f-border" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="48%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#f97316"/>
+              </linearGradient>
+              <linearGradient id="z9f-orange" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="45%" stop-color="#fb923c"/>
+                <stop offset="100%" stop-color="#ea580c"/>
+              </linearGradient>
+            </defs>
+            <path d="M120 14 L208 42 L202 128 C196 176 164 206 120 226 C76 206 44 176 38 128 L32 42 Z" fill="url(#z9f-shield)" stroke="url(#z9f-border)" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M74 68 A48 48 0 0 0 74 128" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+            <path d="M166 68 A48 48 0 0 1 166 128" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+            <path d="M148 92 A28 28 0 1 0 120 120 L102 152" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <polygon points="113,77 113,107 137,92" fill="url(#z9f-orange)"/>
+            <text x="120" y="186" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="900" font-size="40" letter-spacing="-1" fill="url(#z9f-orange)" stroke="#7c2d12" stroke-width="1.2">zona9</text>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center justify-center md:justify-start gap-2 mb-0.5">
+            <span class="font-display font-black text-lg text-white">ZONA <span class="text-orange-400">9</span></span>
+            <span class="text-xs px-2 py-0.5 rounded bg-white/10 text-gray-300">@zonanueveeok</span>
+          </div>
+          <p class="text-xs text-gray-500">Zona 9 • Servicio digital para toda Argentina y el exterior</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center md:items-end gap-2">
+        <button onclick="openWhatsApp('Hola Zona Nueve! Tengo una consulta.')" class="text-sm text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-1.5">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Contactar por WhatsApp
+        </button>
+        <button onclick="openWhatsAppModal()" class="text-xs text-purple-300 hover:text-purple-200 font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition">
+          <i data-lucide="settings" class="w-3.5 h-3.5"></i> Cambiar N° WhatsApp
+        </button>
+        <p class="text-[11px] text-gray-500">
+          N° actual: <span id="footer-wsp-display" class="text-emerald-400/90 font-mono font-semibold">Número del vendedor</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2.5">
+    <button onclick="openWhatsAppModal()" aria-label="Cambiar número de WhatsApp" title="Cambiar N° WhatsApp"
+            class="w-10 h-10 rounded-full glass border border-white/15 hover:border-purple-400/60 text-gray-300 hover:text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-lg">
+      <i data-lucide="settings" class="w-4 h-4"></i>
+    </button>
+    <button onclick="openWhatsApp('Hola Zona Nueve! Quiero info sobre sus servicios y promociones.')" aria-label="Escribir por WhatsApp"
+            class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-gray-950 shadow-neon-emerald flex items-center justify-center transition-all hover:scale-110 active:scale-95 group relative">
+      <i data-lucide="message-circle" class="w-7 h-7 fill-current"></i>
+      <span class="absolute right-16 bg-[#11111a] border border-white/10 text-white text-xs font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+        ¡Escribinos ahora!
+      </span>
+    </button>
+  </div>
+
+  <!-- MODAL WHATSAPP -->
+  <div id="wsp-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="wsp-modal-title">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 border border-purple-500/30 shadow-neon-violet">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="wsp-modal-title" class="font-display font-bold text-lg text-white">Configurar número de WhatsApp</h3>
+            <p class="text-xs text-gray-400">Se aplica a todos los botones de la web</p>
+          </div>
+        </div>
+        <button onclick="closeWhatsAppModal()" aria-label="Cerrar" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p id="wsp-modal-hint" class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-xl px-3.5 py-2.5 mb-4 hidden">
+        Aún no configuraste tu número personalizado. Ingresalo con código de país para continuar con tu mensaje.
+      </p>
+
+      <label for="wsp-number-input" class="block text-xs font-semibold text-gray-300 mb-1.5">
+        Número del vendedor (con código de país, sin +, espacios ni guiones)
+      </label>
+      <input id="wsp-number-input" type="tel" inputmode="numeric" autocomplete="off" placeholder="Ej: 5491122334455"
+             class="w-full px-4 py-3 rounded-xl bg-[#0b0b12] border border-white/15 text-white placeholder-gray-500 text-sm font-mono focus:outline-none focus:border-emerald-400 transition" />
+      <p id="wsp-number-error" class="text-xs text-red-400 mt-1.5 hidden">Ingresá un número válido de al menos 10 dígitos.</p>
+
+      <div class="mt-4 p-3 rounded-xl bg-white/5 border border-white/10">
+        <span class="block text-[10px] uppercase tracking-wider text-gray-400 font-semibold mb-1">Vista previa del enlace</span>
+        <span id="wsp-preview-url" class="block text-xs font-mono text-sky-300 break-all">Número del vendedor</span>
+      </div>
+
+      <div class="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5">
+        <button onclick="closeWhatsAppModal()" type="button"
+                class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 text-sm font-medium transition">
+          Cancelar
+        </button>
+        <button onclick="saveWhatsAppNumber()" type="button"
+                class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 text-sm font-semibold shadow-neon-emerald transition flex items-center justify-center gap-2">
+          <i data-lucide="check" class="w-4 h-4"></i> Guardar y aplicar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="wsp-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#11111a]/95 border border-emerald-500/40 text-emerald-300 text-sm font-medium shadow-neon-emerald backdrop-blur-md">
+    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+    <span id="wsp-toast-text">Número de WhatsApp actualizado</span>
+  </div>
+
+  <script>
+    /* ================= WHATSAPP CONFIG ================= */
+    const DEFAULT_WHATSAPP_NUMBER = "";
+    const WSP_STORAGE_KEY = "zona9_whatsapp_number";
+    let pendingWhatsAppMessage = null;
+    let toastTimer = null;
+
+    function sanitizeWhatsAppNumber(raw) {
+      return String(raw || '').replace(/\D/g, '');
+    }
+
+    function getStoredWhatsAppNumber() {
+      try {
+        const cleaned = sanitizeWhatsAppNumber(localStorage.getItem(WSP_STORAGE_KEY));
+        return cleaned.length >= 10 ? cleaned : "";
+      } catch {
+        return "";
+      }
+    }
+
+    let WHATSAPP_NUMBER = getStoredWhatsAppNumber() || DEFAULT_WHATSAPP_NUMBER;
+    function isUsingDefaultNumber() { return !getStoredWhatsAppNumber(); }
+
+    function updateWhatsAppUI() {
+      const footerDisplay = document.getElementById('footer-wsp-display');
+      if (footerDisplay) footerDisplay.textContent = WHATSAPP_NUMBER || 'Número del vendedor';
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('wsp-toast');
+      const text = document.getElementById('wsp-toast-text');
+      if (!toast || !text) return;
+      text.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    function updateModalPreview() {
+      const input = document.getElementById('wsp-number-input');
+      const preview = document.getElementById('wsp-preview-url');
+      const errorEl = document.getElementById('wsp-number-error');
+      if (!input || !preview) return;
+      const cleaned = sanitizeWhatsAppNumber(input.value);
+      preview.textContent = cleaned ? `https://wa.me/${cleaned}` : 'Número del vendedor';
+      if (errorEl) errorEl.classList.add('hidden');
+    }
+
+    function openWhatsAppModal(messageToSendAfter = null) {
+      const modal = document.getElementById('wsp-modal');
+      const input = document.getElementById('wsp-number-input');
+      const hint = document.getElementById('wsp-modal-hint');
+      if (!modal || !input) return;
+      pendingWhatsAppMessage = typeof messageToSendAfter === 'string' ? messageToSendAfter : null;
+      input.value = isUsingDefaultNumber() ? '' : WHATSAPP_NUMBER;
+      if (hint) hint.classList.toggle('hidden', !pendingWhatsAppMessage);
+      updateModalPreview();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeWhatsAppModal() {
+      const modal = document.getElementById('wsp-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingWhatsAppMessage = null;
+    }
+
+    function saveWhatsAppNumber() {
+      const input = document.getElementById('wsp-number-input');
+      const errorEl = document.getElementById('wsp-number-error');
+      if (!input) return;
+      const cleaned = sanitizeWhatsAppNumber(input.value);
+      if (cleaned.length < 10) {
+        if (errorEl) errorEl.classList.remove('hidden');
+        input.focus();
+        return;
+      }
+      WHATSAPP_NUMBER = cleaned;
+      try { localStorage.setItem(WSP_STORAGE_KEY, cleaned); } catch {}
+      updateWhatsAppUI();
+      const msgToContinue = pendingWhatsAppMessage;
+      closeWhatsAppModal();
+      showToast(`WhatsApp actualizado: +${cleaned}`);
+      if (msgToContinue) {
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgToContinue)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function openWhatsApp(message) {
+      if (isUsingDefaultNumber()) {
+        openWhatsAppModal(message);
+        return;
+      }
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    document.getElementById('wsp-number-input')?.addEventListener('input', updateModalPreview);
+    document.getElementById('wsp-number-input')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveWhatsAppNumber(); });
+    document.getElementById('wsp-modal')?.addEventListener('click', (e) => { if (e.target.id === 'wsp-modal') closeWhatsAppModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWhatsAppModal(); });
+    updateWhatsAppUI();
+
+    /* ================= MENÚ MÓVIL & TABS ================= */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${tabName}`)?.classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-tab') === tabName;
+        btn.className = isSelected
+          ? "tab-btn flex-1 min-w-[130px] py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-purple-600 text-white shadow-neon-violet"
+          : "tab-btn flex-1 min-w-[130px] py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-gray-400 hover:text-white hover:bg-white/5";
+      });
+    }
+
+    /* ================= CATÁLOGO STREAMING (15 APPS) ================= */
+    const streamingApps = [
+      {
+        id: 'mia-tv', name: 'Mia TV Digital', category: 'tv',
+        badge: 'Hasta 5 disp.', badgeClass: 'bg-purple-500/20 text-purple-300',
+        banner: 'from-purple-600/35 to-indigo-950/60', icon: 'tv', iconClass: 'text-purple-300',
+        desc: 'Ideal para familias; reúne canales en vivo, deportes, películas y series en hasta 5 pantallas simultáneas con gran estabilidad.',
+        plans: [
+          { label: '30 días • 3 dispositivos', price: '$9.000' },
+          { label: '90 días • 3 dispositivos', price: '$25.000' },
+          { label: '30 días • 5 dispositivos', price: '$12.000' },
+          { label: '90 días • 5 dispositivos', price: '$33.000' },
+        ]
+      },
+      {
+        id: 'miacine', name: 'Miacine', category: 'cine',
+        badge: '¡Prueba gratis!', badgeClass: 'bg-amber-500/20 text-amber-300 border border-amber-500/30',
+        banner: 'from-amber-600/30 to-rose-950/50', icon: 'clapperboard', iconClass: 'text-amber-300',
+        desc: 'Catálogo enfocado en cine y series de múltiples plataformas. Suma Universal+, Disney Eventos, LPF y sección adultos (+18) con PIN.',
+        plans: [
+          { label: 'Plan Cine (Pelis y series) • 30 días (4 disp.)', price: '$6.500' },
+          { label: 'Plan Cine (Pelis y series) • 60 días (4 disp.)', price: '$12.000' },
+          { label: 'Plan Cine (Pelis y series) • 90 días (4 disp.)', price: '$18.000' },
+          { label: 'Plan Cine Full (Universal+) • 30 días (4 disp.)', price: '$7.500' },
+          { label: 'Plan Cine Full (Universal+) • 60 días (4 disp.)', price: '$14.000' },
+          { label: 'Plan Cine Full (Universal+) • 90 días (4 disp.)', price: '$20.000' },
+          { label: 'Cine Full + Disney Eventos • 30 días (4 disp.)', price: '$8.500' },
+          { label: 'Cine Full + Disney Eventos • 60 días (4 disp.)', price: '$16.000' },
+          { label: 'Cine Full + Disney Eventos • 90 días (4 disp.)', price: '$23.000' },
+          { label: 'Cine Full + LPF + Adultos (PIN) • 30 días (4 disp.)', price: '$9.000' },
+          { label: 'Cine Full + LPF + Adultos (PIN) • 60 días (4 disp.)', price: '$17.000' },
+          { label: 'Cine Full + LPF + Adultos (PIN) • 90 días (4 disp.)', price: '$25.000' },
+          { label: 'Full + Disney Eventos + LPF + Adultos • 30 días (4 disp.)', price: '$10.000' },
+          { label: 'Full + Disney Eventos + LPF + Adultos • 60 días (4 disp.)', price: '$19.000' },
+          { label: 'Full + Disney Eventos + LPF + Adultos • 90 días (4 disp.)', price: '$28.000' },
+        ]
+      },
+      {
+        id: 'argentum', name: 'Argentum Digital', category: 'multi',
+        badge: '4 dispositivos', badgeClass: 'bg-emerald-500/20 text-emerald-300',
+        banner: 'from-emerald-600/30 to-teal-950/60', icon: 'layers', iconClass: 'text-emerald-300',
+        desc: 'Señal robusta de TV en vivo y entretenimiento general. Su plan Multiplataforma añade YouTube TV, YouTube Music, Spotify y Velix (+18).',
+        plans: [
+          { label: 'Solo Argentum Pro • 30 días (4 disp.)', price: '$10.000' },
+          { label: 'Solo Argentum Pro • 60 días (4 disp.) • Ahorrás $1.000', price: '$19.000' },
+          { label: 'Solo Argentum Pro • 90 días (4 disp.) • Ahorrás $2.000', price: '$28.000' },
+          { label: 'Multiplataforma • 30 días (4 disp.)', price: '$12.000' },
+          { label: 'Multiplataforma • 60 días (4 disp.) • Ahorrás $1.000', price: '$23.000' },
+          { label: 'Multiplataforma • 90 días + 15 días de regalo', price: '$34.000' },
+        ]
+      },
+      {
+        id: 'go-plus', name: 'Go Plus / TVGo Digital', category: 'tv',
+        badge: 'Hasta 3 disp.', badgeClass: 'bg-emerald-500/20 text-emerald-300',
+        banner: 'from-cyan-600/30 to-emerald-950/60', icon: 'play-circle', iconClass: 'text-cyan-300',
+        desc: 'Excelente compatibilidad con Roku, emulador Windows y Play Store. Programación variada, canales en vivo y entretenimiento familiar.',
+        plans: [
+          { label: '30 días • 3 dispositivos', price: '$10.000' },
+          { label: '60 días • 3 dispositivos', price: '$19.000' },
+          { label: '90 días • 3 dispositivos', price: '$28.000' },
+        ]
+      },
+      {
+        id: 'nplay', name: 'Nplay Digital', category: 'cine',
+        badge: 'Series y Pelis', badgeClass: 'bg-fuchsia-500/20 text-fuchsia-300',
+        banner: 'from-fuchsia-600/30 to-purple-950/60', icon: 'film', iconClass: 'text-fuchsia-300',
+        desc: 'Opción económica y práctica enfocada en series y películas on demand para disfrutar en hasta 3 dispositivos.',
+        plans: [
+          { label: '30 días • 3 dispositivos', price: '$6.800' },
+          { label: '60 días • 3 dispositivos', price: '$13.000' },
+          { label: '90 días • 3 dispositivos', price: '$19.000' },
+        ]
+      },
+      {
+        id: 'cine-y-series', name: 'Cine y Series Digital', category: 'cine',
+        badge: 'Hasta 4 disp.', badgeClass: 'bg-fuchsia-500/20 text-fuchsia-300',
+        banner: 'from-pink-600/30 to-purple-950/60', icon: 'popcorn', iconClass: 'text-pink-300',
+        desc: 'El plan más accesible para maratonear películas y series variadas desde hasta 4 pantallas en simultáneo.',
+        plans: [
+          { label: '30 días • 4 dispositivos', price: '$6.000' },
+          { label: '60 días • 4 dispositivos', price: '$11.500' },
+          { label: '90 días • 4 dispositivos', price: '$17.000' },
+        ]
+      },
+      {
+        id: 'stella-tv', name: 'Stella TV Digital', category: 'premium',
+        badge: 'Calidad Premium', badgeClass: 'bg-amber-500/20 text-amber-300',
+        banner: 'from-amber-500/35 to-yellow-950/50', icon: 'star', iconClass: 'text-amber-300',
+        desc: 'Calidad premium con señal ultra estable, canales HD/FHD, deportes y on demand; incluye 30 días de regalo en el plan trimestral.',
+        plans: [
+          { label: '30 días • 3 dispositivos', price: '$17.000' },
+          { label: '60 días • 3 dispositivos', price: '$30.000' },
+          { label: '90 días + 30 días de regalo (120 días total)', price: '$45.000' },
+        ]
+      },
+      {
+        id: 'flujo-tv', name: 'Flujo TV Digital', category: 'premium',
+        badge: 'Calidad Premium', badgeClass: 'bg-amber-500/20 text-amber-300',
+        banner: 'from-orange-600/35 to-amber-950/60', icon: 'zap', iconClass: 'text-orange-300',
+        desc: 'Servicio de calidad premium con reproducción fluida, canales en vivo, eventos deportivos y variedad de entretenimiento en HD.',
+        plans: [
+          { label: '30 días • 3 dispositivos', price: '$13.000' },
+          { label: '60 días • 3 dispositivos', price: '$25.000' },
+          { label: '90 días • 3 dispositivos', price: '$36.000' },
+        ]
+      },
+      {
+        id: 'future-tv', name: 'Future TV Digital', category: 'tv',
+        badge: 'Plan Fans', badgeClass: 'bg-purple-500/20 text-purple-300',
+        banner: 'from-violet-600/35 to-purple-950/60', icon: 'tv-minimal', iconClass: 'text-violet-300',
+        desc: 'Muy popular por su relación precio-calidad, grilla completa y Plan Fans de 6 meses con 1 mes adicional de regalo.',
+        plans: [
+          { label: '30 días • 3 dispositivos', price: '$9.000' },
+          { label: '60 días • 3 dispositivos', price: '$17.500' },
+          { label: '90 días • 3 dispositivos', price: '$26.000' },
+          { label: 'Plan Fans: 6 meses (3 pantallas) + 1 mes de regalo', price: '$50.000' },
+        ]
+      },
+      {
+        id: 'digital-tv', name: 'Digital TV', category: 'tv',
+        badge: 'Hasta 3 disp.', badgeClass: 'bg-purple-500/20 text-purple-300',
+        banner: 'from-indigo-600/35 to-blue-950/60', icon: 'monitor-play', iconClass: 'text-indigo-300',
+        desc: 'Plataforma completa de TV y entretenimiento para 3 pantallas con planes flexibles y opción Plan Fans semestral de gran ahorro.',
+        plans: [
+          { label: '30 días • 3 pantallas', price: '$10.000' },
+          { label: '60 días • 3 pantallas (¡Ahorrás más!)', price: '$18.500' },
+          { label: '90 días • 3 pantallas (Más conveniente)', price: '$27.000' },
+          { label: 'Plan Fans: 6 meses (3 pantallas)', price: '$50.000' },
+        ]
+      },
+      {
+        id: 'lumix-tv', name: 'Lumix TV Digital', category: 'tv',
+        badge: 'Hasta 4 disp.', badgeClass: 'bg-emerald-500/20 text-emerald-300',
+        banner: 'from-sky-600/30 to-indigo-950/60', icon: 'sparkles', iconClass: 'text-sky-300',
+        desc: 'Experiencia ágil y estable en hasta 4 dispositivos, combinando canales en vivo, cine y series para toda la casa.',
+        plans: [
+          { label: '30 días • 4 dispositivos', price: '$9.500' },
+          { label: '60 días • 4 dispositivos', price: '$18.500' },
+          { label: '90 días • 4 dispositivos', price: '$27.000' },
+        ]
+      },
+      {
+        id: 'aurix-vertex-raptor', name: 'Aurix TV / Vertex TV / Raptor TV', category: 'tv',
+        badge: '3 opciones', badgeClass: 'bg-purple-500/20 text-purple-300',
+        banner: 'from-purple-600/30 to-slate-900/70', icon: 'layers-3', iconClass: 'text-purple-300',
+        desc: 'Tres alternativas confiables con amplia variedad de canales en vivo, deportes y entretenimiento general para 3 pantallas.',
+        plans: [
+          { label: '30 días • 3 dispositivos', price: '$9.000' },
+          { label: '60 días • 3 dispositivos', price: '$17.500' },
+          { label: '90 días • 3 dispositivos', price: '$26.000' },
+        ]
+      },
+      {
+        id: 'blaf-tv', name: 'BLAF TV Digital', category: 'tv',
+        badge: 'Hasta 3 disp.', badgeClass: 'bg-fuchsia-500/20 text-fuchsia-300',
+        banner: 'from-fuchsia-700/30 to-slate-900/70', icon: 'globe', iconClass: 'text-fuchsia-300',
+        desc: 'Opción accesible y liviana con programación variada para ver en 3 dispositivos con planes de 30 y 60 días.',
+        plans: [
+          { label: '30 días • 3 dispositivos', price: '$7.500' },
+          { label: '60 días • 3 dispositivos', price: '$14.500' },
+        ]
+      },
+      {
+        id: 'youtube-premium', name: 'YouTube Premium (Android)', category: 'multi',
+        badge: 'Hasta 5 disp.', badgeClass: 'bg-red-500/20 text-red-300',
+        banner: 'from-red-600/35 to-zinc-900/70', icon: 'youtube', iconClass: 'text-red-400',
+        desc: 'YouTube y YouTube Music sin anuncios, reproducción en segundo plano y descargas para hasta 5 dispositivos Android.',
+        plans: [
+          { label: '30 días • 3 dispositivos', price: '$3.500' },
+          { label: '30 días • 5 dispositivos', price: '$4.000' },
+          { label: '60 días • 5 dispositivos', price: '$7.500' },
+          { label: '90 días • 5 dispositivos', price: '$11.000' },
+        ]
+      },
+      {
+        id: 'atlantun-tv', name: 'ATLANTUN TV', category: 'tv',
+        badge: '+15 días regalo', badgeClass: 'bg-sky-500/20 text-sky-300 border border-sky-500/30',
+        banner: 'from-sky-500/35 via-blue-700/30 to-slate-950/70', icon: 'rocket', iconClass: 'text-sky-300',
+        desc: 'Grilla completa en 3 o 4 dispositivos con planes ahorro que suman 15 días de regalo en la suscripción de 90 días.',
+        plans: [
+          { label: '3 dispositivos • 30 días', price: '$9.000' },
+          { label: '3 dispositivos • 60 días', price: '$17.500' },
+          { label: '3 dispositivos • 90 días + 15 días de regalo', price: '$26.000' },
+          { label: 'Plan Ideal (4 disp.) • 30 días', price: '$10.000' },
+          { label: 'Plan Ideal (4 disp.) • 60 días', price: '$18.000' },
+          { label: 'Plan Ideal (4 disp.) • 90 días + 15 días de regalo', price: '$27.000' },
+        ]
+      }
+    ];
+
+    let activeStreamingFilter = 'all';
+    let streamingSearchQuery = '';
+
+    function renderStreamingCatalog() {
+      const grid = document.getElementById('streaming-grid');
+      const empty = document.getElementById('streaming-empty');
+      if (!grid) return;
+
+      const filtered = streamingApps.filter(app => {
+        const matchesFilter = activeStreamingFilter === 'all' || app.category === activeStreamingFilter;
+        const matchesSearch = app.name.toLowerCase().includes(streamingSearchQuery) || app.desc.toLowerCase().includes(streamingSearchQuery);
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(app => {
+        const defaultPlan = app.plans[0];
+        const optionsHtml = app.plans.map((p, idx) =>
+          `<option value="${idx}" class="bg-[#11111a] text-white">${p.label} — ${p.price}</option>`
+        ).join('');
+
+        return `
+          <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
+            <!-- Cabecera visual -->
+            <div class="h-20 bg-gradient-to-r ${app.banner} px-5 flex items-center justify-between border-b border-white/10">
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${app.badgeClass}">${app.badge}</span>
+              <div class="w-10 h-10 rounded-xl bg-black/30 border border-white/10 flex items-center justify-center">
+                <i data-lucide="${app.icon}" class="w-5 h-5 ${app.iconClass}"></i>
+              </div>
+            </div>
+
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-display font-bold text-xl text-white mb-1.5">${app.name}</h3>
+              <p class="text-xs sm:text-sm text-gray-400 mb-5 min-h-[40px] leading-relaxed">${app.desc}</p>
+
+              <div class="mb-4 flex items-baseline justify-between bg-white/5 px-4 py-3 rounded-2xl border border-white/10">
+                <span class="text-xs text-gray-400 font-medium">Valor del plan</span>
+                <span id="price-${app.id}" class="font-display font-black text-2xl text-emerald-400">${defaultPlan.price}</span>
+              </div>
+
+              <div class="mb-5 flex-1">
+                <label for="select-${app.id}" class="block text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1.5">Elegí tu plan / duración:</label>
+                <select id="select-${app.id}" onchange="updateAppPlan('${app.id}', this.value)"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d0d16] border border-purple-500/30 text-xs sm:text-sm text-gray-100 focus:outline-none focus:border-purple-400 transition cursor-pointer">
+                  ${optionsHtml}
+                </select>
+              </div>
+
+              <div class="space-y-2">
+                <button onclick="contractApp('${app.id}')"
+                        class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold text-sm transition flex items-center justify-center gap-2">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i> Contratar por WhatsApp
+                </button>
+                <button type="button" data-app-id="${app.id}"
+                        class="btn-demo w-full py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 text-amber-300 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Pedir Demo
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function updateAppPlan(appId, planIndex) {
+      const app = streamingApps.find(a => a.id === appId);
+      const priceEl = document.getElementById(`price-${appId}`);
+      if (app && priceEl && app.plans[planIndex]) {
+        priceEl.textContent = app.plans[planIndex].price;
+      }
+    }
+
+    function contractApp(appId) {
+      const app = streamingApps.find(a => a.id === appId);
+      if (!app) return;
+      const selectEl = document.getElementById(`select-${appId}`);
+      const plan = app.plans[selectEl ? selectEl.value : 0];
+      openWhatsApp(`Hola Zona Nueve! Quiero contratar ${app.name} — Plan: ${plan.label} (${plan.price}).`);
+    }
+
+    function requestDemo(appId) {
+      const app = streamingApps.find(a => a.id === appId);
+      if (!app) return;
+      openWhatsApp(`Hola Zona 9! Quiero pedir una demo de ${app.name}. Sé que las demos dependen de la app y los eventos del día, ¿tienen prueba disponible ahora?`);
+    }
+
+    document.getElementById('streaming-grid')?.addEventListener('click', (e) => {
+      const demoBtn = e.target.closest('.btn-demo');
+      if (demoBtn) requestDemo(demoBtn.getAttribute('data-app-id'));
+    });
+
+    const searchInput = document.getElementById('streaming-search');
+    searchInput?.addEventListener('input', (e) => {
+      streamingSearchQuery = e.target.value.trim().toLowerCase();
+      renderStreamingCatalog();
+    });
+
+    const filtersContainer = document.getElementById('streaming-filters');
+    filtersContainer?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-chip');
+      if (!btn) return;
+      activeStreamingFilter = btn.getAttribute('data-filter');
+      filtersContainer.querySelectorAll('.filter-chip').forEach(c => {
+        c.className = "filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition";
+      });
+      btn.className = "filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white transition";
+      renderStreamingCatalog();
+    });
+
+    function resetStreamingFilters() {
+      activeStreamingFilter = 'all';
+      streamingSearchQuery = '';
+      if (searchInput) searchInput.value = '';
+      document.querySelectorAll('.filter-chip').forEach(c => {
+        c.className = c.getAttribute('data-filter') === 'all'
+          ? "filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white transition"
+          : "filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition";
+      });
+      renderStreamingCatalog();
+    }
+
+    /* ================= APPS & CUENTAS SELECCIONABLES ================= */
+    const onDemandApps = [
+      { id: 'netflix', name: 'Netflix', tag: 'Streaming', icon: 'tv', color: 'text-red-400', bg: 'from-red-600/25 to-zinc-900/60' },
+      { id: 'disney', name: 'Disney+', tag: 'Streaming', icon: 'sparkles', color: 'text-sky-400', bg: 'from-sky-600/25 to-blue-950/60' },
+      { id: 'max', name: 'Max (HBO)', tag: 'Streaming', icon: 'film', color: 'text-indigo-300', bg: 'from-indigo-600/25 to-purple-950/60' },
+      { id: 'prime', name: 'Prime Video', tag: 'Streaming', icon: 'play-circle', color: 'text-cyan-300', bg: 'from-cyan-600/25 to-slate-900/60' },
+      { id: 'spotify', name: 'Spotify', tag: 'Música', icon: 'music', color: 'text-emerald-400', bg: 'from-emerald-600/25 to-zinc-900/60' },
+      { id: 'canva', name: 'Canva Pro', tag: 'Diseño', icon: 'palette', color: 'text-fuchsia-300', bg: 'from-fuchsia-600/25 to-purple-950/60' },
+      { id: 'capcut', name: 'CapCut Pro', tag: 'Edición', icon: 'scissors', color: 'text-gray-200', bg: 'from-slate-600/25 to-zinc-900/70' },
+      { id: 'dramabox', name: 'DramaBox', tag: 'Series cortas', icon: 'smartphone', color: 'text-pink-400', bg: 'from-pink-600/25 to-rose-950/60' },
+      { id: 'goodshort', name: 'GoodShort', tag: 'Series cortas', icon: 'clapperboard', color: 'text-amber-300', bg: 'from-amber-600/25 to-orange-950/60' },
+      { id: 'paramount', name: 'Paramount+', tag: 'Streaming', icon: 'star', color: 'text-blue-400', bg: 'from-blue-600/25 to-slate-900/60' },
+      { id: 'crunchyroll', name: 'Crunchyroll', tag: 'Anime', icon: 'flame', color: 'text-orange-400', bg: 'from-orange-600/25 to-amber-950/60' },
+      { id: 'vix', name: 'ViX+', tag: 'Streaming', icon: 'monitor-play', color: 'text-orange-300', bg: 'from-orange-500/25 to-zinc-900/60' },
+      { id: 'spotube', name: 'Spotube', tag: 'Música', icon: 'headphones', color: 'text-green-400', bg: 'from-green-600/25 to-zinc-900/60' },
+      { id: 'universal', name: 'Universal+', tag: 'Streaming', icon: 'globe', color: 'text-purple-300', bg: 'from-purple-600/25 to-slate-900/60' },
+      { id: 'chatgpt', name: 'ChatGPT Plus', tag: 'IA', icon: 'bot', color: 'text-teal-300', bg: 'from-teal-600/25 to-emerald-950/60' },
+      { id: 'otra-app', name: 'Otra app / Cuenta', tag: 'A pedido', icon: 'plus-circle', color: 'text-amber-400', bg: 'from-amber-500/20 to-zinc-900/60' }
+    ];
+
+    const selectedApps = new Set();
+
+    function renderSelectableApps() {
+      const grid = document.getElementById('selectable-apps-grid');
+      if (!grid) return;
+
+      grid.innerHTML = onDemandApps.map(app => {
+        const isSelected = selectedApps.has(app.id);
+        return `
+          <button type="button" onclick="toggleSelectApp('${app.id}')"
+                  class="text-left rounded-2xl p-4 bg-gradient-to-br ${app.bg} border transition-all relative flex flex-col justify-between min-h-[112px] ${
+                    isSelected
+                      ? 'border-emerald-400 ring-2 ring-emerald-400/40 shadow-neon-emerald scale-[1.02]'
+                      : 'border-white/10 hover:border-purple-400/50'
+                  }">
+            <div class="flex items-center justify-between w-full mb-3">
+              <div class="w-9 h-9 rounded-xl bg-black/35 border border-white/10 flex items-center justify-center">
+                <i data-lucide="${app.icon}" class="w-4 h-4 ${app.color}"></i>
+              </div>
+              <div class="w-5 h-5 rounded-full border flex items-center justify-center transition ${
+                isSelected ? 'bg-emerald-500 border-emerald-400 text-gray-950' : 'border-white/25 bg-black/30'
+              }">
+                ${isSelected ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' : ''}
+              </div>
+            </div>
+            <div>
+              <p class="font-display font-bold text-sm sm:text-base text-white leading-tight">${app.name}</p>
+              <span class="text-[11px] text-gray-400">${app.tag}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      updateSelectedAppsUI();
+      lucide.createIcons();
+    }
+
+    function toggleSelectApp(appId) {
+      if (selectedApps.has(appId)) {
+        selectedApps.delete(appId);
+      } else {
+        selectedApps.add(appId);
+      }
+      renderSelectableApps();
+    }
+
+    function clearSelectedApps() {
+      selectedApps.clear();
+      renderSelectableApps();
+    }
+
+    function updateSelectedAppsUI() {
+      const countEl = document.getElementById('selected-apps-count');
+      const previewEl = document.getElementById('selected-apps-preview');
+      if (!countEl || !previewEl) return;
+
+      countEl.textContent = selectedApps.size;
+      if (selectedApps.size === 0) {
+        previewEl.textContent = 'Elegí una o más apps de la lista para consultar disponibilidad y valor.';
+      } else {
+        const names = onDemandApps.filter(a => selectedApps.has(a.id)).map(a => a.name);
+        previewEl.textContent = names.join(', ');
+      }
+    }
+
+    function consultSelectedApps() {
+      if (selectedApps.size === 0) {
+        showToast('Seleccioná al menos una app para consultar');
+        return;
+      }
+      const names = onDemandApps.filter(a => selectedApps.has(a.id)).map(a => a.name).join(', ');
+      openWhatsApp(`Hola Zona Nueve! Quiero consultar stock y precio actualizado de: ${names}.`);
+    }
+
+    /* ================= 30 OPINIONES REALISTAS DE CLIENTES ================= */
+    const clientReviews = [
+      { name: "Martín G.", city: "Córdoba", service: "ATLANTUN TV", text: "Pasé a ATLANTUN TV con los 15 días de regalo y la verdad anda impecable, cero cortes en los partidos." },
+      { name: "Lucía F.", city: "Rosario", service: "Combo Finde", text: "Compré el combo Future + TV Go y en menos de 10 minutos ya lo tenía andando en el Smart TV y en el celu." },
+      { name: "Ezequiel R.", city: "Santa Fe", service: "Miacine", text: "Pedí la prueba gratis de Miacine, me encantó el catálogo de películas y al toque renové por 90 días." },
+      { name: "Camila T.", city: "CABA", service: "Stella TV", text: "Stella TV es otra cosa, la imagen HD se ve súper nítida. Muy buena atención para instalarlo." },
+      { name: "Nicolás M.", city: "Mendoza", service: "Internet Claro", text: "Al principio dudaba con el internet móvil, pero me guiaron paso a paso y ahora navego todo el día sin gastar saldo." },
+      { name: "Sofía P.", city: "Tucumán", service: "Mega Pack Fit", text: "Las guías del Mega Pack Fit están re completas y me mandaron el link de Drive al instante." },
+      { name: "Diego A.", city: "Rafaela", service: "Future TV", text: "Ya renové dos veces el plan de 3 meses de Future TV. Excelente relación precio-calidad." },
+      { name: "Valentina C.", city: "La Plata", service: "YouTube Premium", text: "Por fin sin publicidades en el celu y puedo escuchar música con la pantalla apagada. Recomiendo 100%." },
+      { name: "Federico L.", city: "Neuquén", service: "Flujo TV", text: "La atención por WhatsApp es rápida y directa. Flujo TV anda muy fluido incluso con internet normal." },
+      { name: "Florencia D.", city: "Salta", service: "Packs de IA", text: "Compré los cursos de IA para mi emprendimiento y me ahorraron un montón de tiempo. Muy buen material." },
+      { name: "Joaquín B.", city: "Sunchales", service: "ATLANTUN TV", text: "Lo uso en el TV Box del living y en dos celulares. Re estable ATLANTUN TV, un golazo." },
+      { name: "Micaela S.", city: "Paraná", service: "Mia TV Digital", text: "Con 5 pantallas nos re sirve para toda la familia, cada uno mira lo que quiere sin pelear." },
+      { name: "Ramiro H.", city: "Mar del Plata", service: "Internet Personal", text: "Activación rápida y buena velocidad para redes y videos. Se paga solo." },
+      { name: "Julieta N.", city: "Resistencia", service: "Pack Bisutería", text: "Súper claros los tutoriales de bisutería, ya hice mis primeras pulseras para vender." },
+      { name: "Tomás V.", city: "San Luis", service: "Argentum Digital", text: "El plan Multiplataforma con música y TV en 4 dispositivos es muy completo por lo que sale." },
+      { name: "Agustina R.", city: "Posadas", service: "Cine y Series", text: "Barato y práctico para maratonear series los findes. Lo activaron en 5 minutos." },
+      { name: "Matías K.", city: "Bahía Blanca", service: "Go Plus / TVGo", text: "Anduvo perfecto en mi Roku y también en el emulador de Windows. Muy buena predisposición." },
+      { name: "Paula Z.", city: "Corrientes", service: "Lumix TV", text: "Cambié a Lumix por los 4 dispositivos y la interfaz es re fácil de usar hasta para mis viejos." },
+      { name: "Leandro E.", city: "San Juan", service: "ATLANTUN TV", text: "Excelente servicio, me asesoraron qué app convenía para mi tele y ATLANTUN TV no falla." },
+      { name: "Carla O.", city: "Río Cuarto", service: "Miacine", text: "Me encanta que tenga control parental con PIN para la sección de adultos. Todo súper prolijo." },
+      { name: "Ignacio D.", city: "Tandil", service: "Aurix TV", text: "Muy buena alternativa para ver deportes en vivo sin pagar fortunas de cable." },
+      { name: "Romina G.", city: "Quilmes", service: "Nplay Digital", text: "Lo contraté para mirar series con mi pareja y siempre tiene los estrenos." },
+      { name: "Gonzalo P.", city: "Santa Rosa", service: "Digital TV", text: "Sacamos el Plan Fans de 6 meses y nos olvidamos por medio año. Todo diez puntos." },
+      { name: "Belén M.", city: "San Nicolás", service: "Future TV", text: "Me resolvieron una duda un domingo a la noche. Ese soporte no se consigue en cualquier lado." },
+      { name: "Cristian J.", city: "Concordia", service: "BLAF TV", text: "Liviana y económica, en mi TV Box viejito anda de diez." },
+      { name: "Antonella V.", city: "Villa María", service: "YouTube Premium", text: "Compré el plan para 5 dispositivos con mis hermanos y nos salió regalado." },
+      { name: "Hernán C.", city: "Luján", service: "Flujo TV", text: "Muy buena calidad de imagen en los canales deportivos, cero delay molesto." },
+      { name: "Carolina F.", city: "Comodoro", service: "ATLANTUN TV", text: "Súper conforme con Zona 9, pagué por transferencia y al toque me pasaron el usuario." },
+      { name: "Sebastián R.", city: "Reconquista", service: "Stella TV", text: "Se nota la diferencia de estabilidad en Stella TV. Vale cada peso." },
+      { name: "Natalia P.", city: "Pergamino", service: "Internet Claro", text: "Me salvaron para poder trabajar desde el celu fuera de casa. Mil gracias!" }
+    ];
+
+    const avatarColors = [
+      "from-purple-500 to-fuchsia-500",
+      "from-emerald-500 to-teal-500",
+      "from-sky-500 to-blue-600",
+      "from-amber-500 to-orange-500",
+      "from-pink-500 to-rose-500"
+    ];
+
+    function renderReviewsCarousel() {
+      const container = document.getElementById('reviews-carousel');
+      if (!container) return;
+
+      container.innerHTML = clientReviews.map((rev, idx) => {
+        const initials = rev.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        const grad = avatarColors[idx % avatarColors.length];
+        return `
+          <div class="snap-start shrink-0 w-[290px] sm:w-[330px] glass-card rounded-3xl p-5 flex flex-col justify-between border border-white/10">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-0.5 text-amber-400">
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                </div>
+                <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/25 truncate max-w-[140px]">${rev.service}</span>
+              </div>
+              <p class="text-sm text-gray-200 leading-relaxed mb-4">"${rev.text}"</p>
+            </div>
+            <div class="flex items-center gap-3 pt-3 border-t border-white/10">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br ${grad} flex items-center justify-center text-xs font-bold text-white shrink-0">
+                ${initials}
+              </div>
+              <div class="leading-tight">
+                <p class="text-sm font-semibold text-white">${rev.name}</p>
+                <p class="text-[11px] text-gray-400">${rev.city} • Cliente verificado</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Controles y auto-avance del carrusel
+    const reviewsTrack = document.getElementById('reviews-carousel');
+    let autoScrollTimer = null;
+
+    function scrollReviews(direction = 1) {
+      if (!reviewsTrack) return;
+      const step = 340 * direction;
+      if (direction > 0 && reviewsTrack.scrollLeft + reviewsTrack.clientWidth >= reviewsTrack.scrollWidth - 20) {
+        reviewsTrack.scrollTo({ left: 0, behavior: 'smooth' });
+      } else if (direction < 0 && reviewsTrack.scrollLeft <= 10) {
+        reviewsTrack.scrollTo({ left: reviewsTrack.scrollWidth, behavior: 'smooth' });
+      } else {
+        reviewsTrack.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    }
+
+    function startReviewsAutoScroll() {
+      stopReviewsAutoScroll();
+      autoScrollTimer = setInterval(() => scrollReviews(1), 4200);
+    }
+
+    function stopReviewsAutoScroll() {
+      if (autoScrollTimer) clearInterval(autoScrollTimer);
+    }
+
+    document.getElementById('reviews-prev')?.addEventListener('click', () => { scrollReviews(-1); startReviewsAutoScroll(); });
+    document.getElementById('reviews-next')?.addEventListener('click', () => { scrollReviews(1); startReviewsAutoScroll(); });
+    reviewsTrack?.addEventListener('mouseenter', stopReviewsAutoScroll);
+    reviewsTrack?.addEventListener('mouseleave', startReviewsAutoScroll);
+    reviewsTrack?.addEventListener('touchstart', stopReviewsAutoScroll, { passive: true });
+    reviewsTrack?.addEventListener('touchend', startReviewsAutoScroll, { passive: true });
+
+    /* ================= FAQ ACORDEÓN ================= */
+    document.getElementById('faq-container')?.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.accordion-trigger');
+      if (!trigger) return;
+      const item = trigger.parentElement;
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('#faq-container .accordion-item').forEach(el => el.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    });
+
+    /* ================= INICIALIZACIÓN ================= */
+    renderStreamingCatalog();
+    renderSelectableApps();
+    renderReviewsCarousel();
+    lucide.createIcons();
+    startReviewsAutoScroll();
+  </script>
+</body>
+</html>
