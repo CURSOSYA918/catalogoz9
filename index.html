@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,7 +36,6 @@
             brand: {
               bg: '#09090f',
               card: '#11111a',
-              border: 'rgba(168, 85, 247, 0.2)',
               violet: '#a855f7',
               lilac: '#c084fc',
               emerald: '#10b981',
@@ -44,10 +43,9 @@
             }
           },
           boxShadow: {
-            'neon-violet': '0 0 25px -5px rgba(168, 85, 247, 0.45)',
-            'neon-emerald': '0 0 25px -5px rgba(16, 185, 129, 0.4)',
-            'neon-gold': '0 0 30px -5px rgba(245, 158, 11, 0.35)',
-            'neon-logo': '0 0 24px -4px rgba(14, 165, 233, 0.45), 0 0 18px -6px rgba(249, 115, 22, 0.4)',
+            'neon-violet': '0 0 24px -6px rgba(168, 85, 247, 0.45)',
+            'neon-emerald': '0 0 24px -6px rgba(16, 185, 129, 0.4)',
+            'neon-logo': '0 0 22px -4px rgba(14, 165, 233, 0.42), 0 0 16px -6px rgba(249, 115, 22, 0.38)',
           }
         }
       }
@@ -62,56 +60,35 @@
     }
 
     .glass {
-      background: rgba(17, 17, 26, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(17, 17, 26, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .glass-card {
-      background: linear-gradient(145deg, rgba(22, 22, 34, 0.88) 0%, rgba(13, 13, 20, 0.94) 100%);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(168, 85, 247, 0.16);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      background: linear-gradient(145deg, rgba(22, 22, 34, 0.9) 0%, rgba(13, 13, 20, 0.96) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.18);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .glass-card:hover {
       border-color: rgba(168, 85, 247, 0.5);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px -10px rgba(168, 85, 247, 0.25);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(168, 85, 247, 0.28);
     }
 
-    .promo-glow {
-      position: relative;
-      background: linear-gradient(135deg, #13111c 0%, #0d0d14 100%);
-    }
-
-    .promo-glow::before {
-      content: "";
-      position: absolute;
-      inset: -1.5px;
-      border-radius: 1.5rem;
-      padding: 1.5px;
-      background: linear-gradient(90deg, #a855f7, #f59e0b, #10b981, #a855f7);
-      background-size: 300% 300%;
-      animation: gradientBorder 6s ease infinite;
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-    }
-
-    @keyframes gradientBorder {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .combo-shell {
+      background: linear-gradient(145deg, rgba(20, 18, 32, 0.95) 0%, rgba(11, 11, 18, 0.98) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      box-shadow: 0 0 35px -12px rgba(168, 85, 247, 0.35), 0 0 25px -16px rgba(16, 185, 129, 0.3);
     }
 
     .orb {
       position: fixed;
       border-radius: 9999px;
-      filter: blur(120px);
-      opacity: 0.16;
+      filter: blur(110px);
+      opacity: 0.14;
       pointer-events: none;
       z-index: -1;
     }
@@ -120,11 +97,11 @@
     .accordion-content {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.35s ease, opacity 0.35s ease;
+      transition: max-height 0.3s ease, opacity 0.3s ease;
       opacity: 0;
     }
     .accordion-item.active .accordion-content {
-      max-height: 300px;
+      max-height: 280px;
       opacity: 1;
     }
     .accordion-item.active .accordion-icon {
@@ -134,24 +111,19 @@
     /* Tabs */
     .tab-panel {
       display: none;
-      animation: fadeIn 0.32s ease forwards;
+      animation: fadeIn 0.25s ease forwards;
     }
     .tab-panel.active {
       display: block;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* Carrusel suave sin scrollbar visible */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
@@ -166,9 +138,9 @@
 <body class="antialiased selection:bg-purple-500 selection:text-white">
 
   <!-- Luces de ambiente de fondo -->
-  <div class="orb w-96 h-96 bg-purple-600 -top-20 -left-20"></div>
-  <div class="orb w-80 h-80 bg-sky-500/80 top-1/3 -right-20"></div>
-  <div class="orb w-96 h-96 bg-orange-500/60 bottom-10 left-1/4"></div>
+  <div class="orb w-80 h-80 bg-purple-600 -top-20 -left-20"></div>
+  <div class="orb w-72 h-72 bg-sky-500/80 top-1/3 -right-20"></div>
+  <div class="orb w-80 h-80 bg-orange-500/60 bottom-10 left-1/4"></div>
 
   <!-- 1. HEADER / NAVEGACIÓN FIJA -->
   <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10">
@@ -209,24 +181,27 @@
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
         <a href="#inicio" class="hover:text-purple-400 transition-colors">Inicio</a>
-        <a href="#promos" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Promos
+        <a href="#combos" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Combos TV
         </a>
         <a href="#catalogo" onclick="switchTab('streaming')" class="hover:text-purple-400 transition-colors">Catálogo</a>
         <a href="#catalogo" onclick="switchTab('apps')" class="hover:text-emerald-400 transition-colors">Apps & Cuentas</a>
+        <a href="#biblioteca" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-4 h-4"></i>Biblioteca
+        </a>
         <a href="#opiniones" class="hover:text-emerald-400 transition-colors">Opiniones</a>
         <a href="#faq" class="hover:text-purple-400 transition-colors">Ayuda</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <button onclick="openWhatsApp('Hola Zona Nueve! Quiero info sobre sus servicios y promociones disponibles.')"
-                class="bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-xl flex items-center gap-2 shadow-neon-emerald transition-all hover:scale-105 active:scale-95">
+        <button type="button" onclick="openWhatsApp('Hola Zona Nueve! Quiero info sobre sus servicios y combos disponibles.')"
+                class="bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-xl flex items-center gap-2 shadow-neon-emerald transition-transform hover:scale-105 active:scale-95">
           <i data-lucide="message-circle" class="w-4 h-4 fill-current"></i>
           <span class="hidden sm:inline">Pedir por WhatsApp</span>
           <span class="sm:hidden">WhatsApp</span>
         </button>
 
-        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition">
+        <button type="button" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition">
           <i data-lucide="menu" class="w-6 h-6"></i>
         </button>
       </div>
@@ -234,11 +209,12 @@
 
     <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10 px-4 py-4 space-y-1.5">
       <a href="#inicio" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-white/10">Inicio</a>
-      <a href="#promos" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-amber-400 hover:bg-white/10">🔥 Promos Finde</a>
+      <a href="#combos" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-400 hover:bg-white/10">🔥 Arma tu Combo TV (5% y 10% OFF)</a>
       <a href="#catalogo" onclick="switchTab('streaming')" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-white/10">📺 Streaming TV</a>
       <a href="#catalogo" onclick="switchTab('internet')" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-400 hover:bg-white/10">📶 Internet Móvil</a>
       <a href="#catalogo" onclick="switchTab('cursos')" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-purple-300 hover:bg-white/10">🎓 Cursos Ya</a>
       <a href="#catalogo" onclick="switchTab('apps')" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-cyan-300 hover:bg-white/10">📱 Apps & Cuentas</a>
+      <a href="#biblioteca" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-amber-300 hover:bg-white/10">📚 Biblioteca Digital (PDF / EPUB)</a>
       <a href="#opiniones" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-sky-300 hover:bg-white/10">⭐ Opiniones de clientes</a>
       <a href="#faq" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-white/10">Preguntas Frecuentes</a>
     </div>
@@ -247,10 +223,9 @@
   <main class="pt-20 sm:pt-24">
     <!-- 2. HERO SECTION -->
     <section id="inicio" class="relative px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-14 sm:pb-20 max-w-7xl mx-auto text-center">
-      <!-- Logo Hero -->
       <div class="flex justify-center mb-6">
         <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl overflow-hidden bg-[#05070e]/90 p-2 ring-1 ring-sky-500/40 shadow-neon-logo flex items-center justify-center">
-          <svg viewBox="0 0 280 280" class="w-full h-full drop-shadow-[0_0_18px_rgba(34,211,238,0.45)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Zona 9">
+          <svg viewBox="0 0 280 280" class="w-full h-full drop-shadow-[0_0_16px_rgba(34,211,238,0.4)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Zona 9">
             <defs>
               <linearGradient id="z9-shield-bg" x1="15%" y1="0%" x2="85%" y2="100%">
                 <stop offset="0%" stop-color="#2563eb"/>
@@ -291,22 +266,21 @@
       </h1>
 
       <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-        Apps de streaming para Smart TV, TV Box y celular, internet móvil ilimitado y cursos digitales con entrega inmediata y soporte personalizado.
+        Apps de streaming para Smart TV, TV Box y celular, internet móvil ilimitado, libros y cursos digitales con entrega inmediata y soporte personalizado.
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-        <a href="#catalogo" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-semibold text-base shadow-neon-violet transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
-          <i data-lucide="tv" class="w-5 h-5"></i>
-          Explorar Catálogo
+        <a href="#combos" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-semibold text-base shadow-neon-violet transition-transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+          Arma tu Combo TV
         </a>
-        <button onclick="openWhatsApp('Hola Zona Nueve! Vengo de la web y quiero consultar por sus servicios.')"
-                class="w-full sm:w-auto px-8 py-3.5 rounded-2xl glass border border-emerald-500/40 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-semibold text-base transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+        <button type="button" onclick="openWhatsApp('Hola Zona Nueve! Vengo de la web y quiero consultar por sus servicios.')"
+                class="w-full sm:w-auto px-8 py-3.5 rounded-2xl glass border border-emerald-500/40 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-semibold text-base transition-transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
           <i data-lucide="message-circle" class="w-5 h-5"></i>
           Escribir al WhatsApp
         </button>
       </div>
 
-      <!-- Badges de confianza -->
       <div class="mt-10 sm:mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto">
         <div class="glass rounded-2xl px-4 py-3 flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-300">
           <i data-lucide="zap" class="w-4 h-4 text-amber-400 shrink-0"></i><span>Entrega inmediata</span>
@@ -323,59 +297,73 @@
       </div>
     </section>
 
-    <!-- 3. BANNER PROMO DESTACADA -->
-    <section id="promos" class="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto mb-20">
-      <div class="promo-glow rounded-3xl p-6 sm:p-10 shadow-neon-gold">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div class="flex-1 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
-              <i data-lucide="flame" class="w-3.5 h-3.5"></i> Promo Especial • Finde / Navidad
+    <!-- 3. ZONA DE COMBOS: ARMA TU COMBO TV DIGITAL (5% y 10% OFF) -->
+    <section id="combos" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-20">
+      <div class="combo-shell rounded-3xl p-5 sm:p-8 lg:p-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="percent" class="w-3.5 h-3.5"></i> Descuento Automático
             </div>
-
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
-              Combo Finde: <span class="text-purple-400">Future</span> + <span class="text-emerald-400">TV Go Premium</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+              Arma tu Combo <span class="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-emerald-400 bg-clip-text text-transparent">TV Digital</span>
             </h2>
-
-            <p class="text-gray-300 text-sm sm:text-base max-w-xl">
-              Llevá las dos plataformas más pedidas juntas. Incluye <strong class="text-white">3 dispositivos por app</strong> durante <strong class="text-white">30 días</strong> con guía de instalación paso a paso.
+            <p class="text-gray-300 text-sm sm:text-base max-w-2xl">
+              Combiná tus apps favoritas en el plan que quieras y ahorrá al instante:
+              <strong class="text-emerald-400">5% OFF llevando 2 apps</strong> o
+              <strong class="text-amber-400">10% OFF llevando 3 o más apps</strong>.
             </p>
-
-            <div class="flex flex-wrap items-baseline gap-3 pt-1">
-              <span class="font-display font-black text-4xl sm:text-5xl text-white">$15.000</span>
-              <span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs sm:text-sm font-bold border border-emerald-500/30">
-                Ahorrás $4.000
-              </span>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-3 pt-2">
-              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
-                <div>
-                  <p class="text-xs text-purple-300 font-semibold">Add-on Especial</p>
-                  <p class="text-sm text-gray-200 font-medium">¿Ya tenés Future? Sumá TV Go</p>
-                </div>
-                <span class="font-display font-bold text-lg text-amber-400 whitespace-nowrap">$6.000</span>
-              </div>
-              <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
-                <div>
-                  <p class="text-xs text-emerald-300 font-semibold">Promo Especial</p>
-                  <p class="text-sm text-gray-200 font-medium">TV Go (3 dispositivos)</p>
-                </div>
-                <span class="font-display font-bold text-lg text-emerald-400 whitespace-nowrap">$5.500</span>
-              </div>
-            </div>
           </div>
 
-          <div class="lg:w-72 flex flex-col gap-3 shrink-0">
-            <button onclick="openWhatsApp('Hola Zona Nueve! Quiero aprovechar la PROMO Combo Finde: Future + TV Go Premium por $15.000 (3 dispositivos por app, 30 días).')"
-                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-gray-950 font-display font-extrabold text-base shadow-neon-gold transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
-              <i data-lucide="zap" class="w-5 h-5 fill-current"></i>
-              Quiero esta Promo
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <span class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <i data-lucide="tag" class="w-4 h-4"></i> 2 Apps = 5% OFF
+            </span>
+            <span class="px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <i data-lucide="flame" class="w-4 h-4"></i> 3+ Apps = 10% OFF
+            </span>
+            <button type="button" onclick="clearCombo()"
+                    class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-gray-300 transition">
+              Limpiar
             </button>
-            <button onclick="openWhatsApp('Hola Zona Nueve! Quiero sumar TV Go por $6.000 (ya tengo Future) o la promo de TV Go $5.500.')"
-                    class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 text-sm font-medium transition text-center">
-              Consultar Add-on TV Go
-            </button>
-            <p class="text-[11px] text-center text-gray-400">Activación en minutos • Cupos limitados</p>
+          </div>
+        </div>
+
+        <!-- Grilla de Apps para el Combo -->
+        <div id="combo-builder-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8"></div>
+
+        <!-- Resumen y Checkout WhatsApp -->
+        <div class="rounded-2xl bg-[#0b0b14]/95 border border-purple-500/35 p-5 sm:p-6 shadow-xl">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-1.5 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs uppercase tracking-wider text-gray-400 font-semibold">
+                  Apps elegidas: <strong id="combo-count" class="text-white text-sm">0</strong>
+                </span>
+                <span id="combo-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                  Elegí 2 apps para 5% OFF o 3+ para 10% OFF
+                </span>
+              </div>
+              <p id="combo-selected-list" class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                Tocá las tarjetas de arriba para armar tu combo personalizado.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5 shrink-0">
+              <div class="text-left sm:text-right leading-snug">
+                <p class="text-xs text-gray-400">Subtotal: <span id="combo-subtotal" class="font-mono text-gray-300">$0</span></p>
+                <p class="text-xs text-emerald-400 font-semibold">Descuento (<span id="combo-discount-pct">0%</span>): <span id="combo-discount-amt" class="font-mono">-$0</span></p>
+                <p class="font-display font-black text-2xl sm:text-3xl text-white mt-0.5">
+                  Total: <span id="combo-total" class="text-emerald-400">$0</span>
+                </p>
+              </div>
+
+              <button type="button" id="combo-send-btn" onclick="sendComboWhatsApp()" disabled
+                      class="px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 disabled:opacity-40 disabled:cursor-not-allowed text-gray-950 font-display font-extrabold text-sm sm:text-base shadow-neon-emerald transition-transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2 whitespace-nowrap">
+                <i data-lucide="message-circle" class="w-5 h-5 fill-current"></i>
+                Pedir mi Combo
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -394,19 +382,19 @@
 
       <!-- Pestañas -->
       <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-9 p-1.5 glass rounded-2xl max-w-3xl mx-auto">
-        <button data-tab="streaming" onclick="switchTab('streaming')"
+        <button type="button" data-tab="streaming" onclick="switchTab('streaming')"
                 class="tab-btn flex-1 min-w-[130px] py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-purple-600 text-white shadow-neon-violet">
           <i data-lucide="tv" class="w-4 h-4"></i> Streaming & TV
         </button>
-        <button data-tab="internet" onclick="switchTab('internet')"
+        <button type="button" data-tab="internet" onclick="switchTab('internet')"
                 class="tab-btn flex-1 min-w-[130px] py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-gray-400 hover:text-white hover:bg-white/5">
           <i data-lucide="wifi" class="w-4 h-4"></i> Internet Móvil
         </button>
-        <button data-tab="cursos" onclick="switchTab('cursos')"
+        <button type="button" data-tab="cursos" onclick="switchTab('cursos')"
                 class="tab-btn flex-1 min-w-[130px] py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-gray-400 hover:text-white hover:bg-white/5">
           <i data-lucide="graduation-cap" class="w-4 h-4"></i> Cursos Ya
         </button>
-        <button data-tab="apps" onclick="switchTab('apps')"
+        <button type="button" data-tab="apps" onclick="switchTab('apps')"
                 class="tab-btn flex-1 min-w-[130px] py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-gray-400 hover:text-white hover:bg-white/5">
           <i data-lucide="grid" class="w-4 h-4"></i> Apps & Cuentas
         </button>
@@ -421,11 +409,11 @@
                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition" />
           </div>
           <div class="flex flex-wrap items-center gap-2" id="streaming-filters">
-            <button data-filter="all" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white transition">Todos (15)</button>
-            <button data-filter="tv" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">TV & Deportes</button>
-            <button data-filter="cine" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">Cine & Series</button>
-            <button data-filter="premium" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">Premium</button>
-            <button data-filter="multi" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">Música/Apps</button>
+            <button type="button" data-filter="all" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white transition">Todos (15)</button>
+            <button type="button" data-filter="tv" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">TV & Deportes</button>
+            <button type="button" data-filter="cine" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">Cine & Series</button>
+            <button type="button" data-filter="premium" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">Premium</button>
+            <button type="button" data-filter="multi" class="filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">Música/Apps</button>
           </div>
         </div>
 
@@ -442,19 +430,18 @@
               </p>
             </div>
           </div>
-          <button onclick="openWhatsApp('Hola Zona 9! Quiero consultar qué apps tienen demo activa hoy.')"
+          <button type="button" onclick="openWhatsApp('Hola Zona 9! Quiero consultar qué apps tienen demo activa hoy.')"
                   class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
             <i data-lucide="message-circle" class="w-4 h-4"></i> Consultar Demos Hoy
           </button>
         </div>
 
-        <!-- Grid dinámico -->
         <div id="streaming-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
         <div id="streaming-empty" class="hidden text-center py-12 glass rounded-3xl mt-4">
           <i data-lucide="search-x" class="w-10 h-10 text-gray-500 mx-auto mb-3"></i>
           <p class="text-gray-300 font-medium">No encontramos apps que coincidan con tu búsqueda.</p>
-          <button onclick="resetStreamingFilters()" class="mt-3 text-sm text-purple-400 hover:text-purple-300 font-semibold underline">Ver todas las apps</button>
+          <button type="button" onclick="resetStreamingFilters()" class="mt-3 text-sm text-purple-400 hover:text-purple-300 font-semibold underline">Ver todas las apps</button>
         </div>
       </div>
 
@@ -477,7 +464,7 @@
                 <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Soporte técnico continuo</li>
                 <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Ideal para redes, videos y trabajo</li>
               </ul>
-              <button onclick="openWhatsApp('Hola Zona Nueve! Quiero info sobre Internet Móvil Ilimitado para línea CLARO.')"
+              <button type="button" onclick="openWhatsApp('Hola Zona Nueve! Quiero info sobre Internet Móvil Ilimitado para línea CLARO.')"
                       class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold text-sm transition flex items-center justify-center gap-2">
                 <i data-lucide="message-circle" class="w-4 h-4"></i> Contratar para Claro
               </button>
@@ -500,7 +487,7 @@
                 <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Atención personalizada ante dudas</li>
                 <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i> Pagá fácil por Mercado Pago</li>
               </ul>
-              <button onclick="openWhatsApp('Hola Zona Nueve! Quiero info sobre Internet Móvil Ilimitado para línea PERSONAL.')"
+              <button type="button" onclick="openWhatsApp('Hola Zona Nueve! Quiero info sobre Internet Móvil Ilimitado para línea PERSONAL.')"
                       class="w-full py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
                 <i data-lucide="message-circle" class="w-4 h-4"></i> Contratar para Personal
               </button>
@@ -523,7 +510,7 @@
               <div class="flex items-center gap-2 text-xs text-purple-300 mb-5 bg-purple-500/10 p-2.5 rounded-lg">
                 <i data-lucide="cloud" class="w-4 h-4 shrink-0"></i> Entrega inmediata por Google Drive
               </div>
-              <button onclick="openWhatsApp('Hola Zona Nueve! Quiero adquirir el Mega Pack Fit / Transformación Fit (Cursos Ya).')"
+              <button type="button" onclick="openWhatsApp('Hola Zona Nueve! Quiero adquirir el Mega Pack Fit / Transformación Fit (Cursos Ya).')"
                       class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
                 <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir por WhatsApp
               </button>
@@ -541,7 +528,7 @@
               <div class="flex items-center gap-2 text-xs text-purple-300 mb-5 bg-purple-500/10 p-2.5 rounded-lg">
                 <i data-lucide="cloud" class="w-4 h-4 shrink-0"></i> Entrega inmediata por Google Drive
               </div>
-              <button onclick="openWhatsApp('Hola Zona Nueve! Quiero adquirir los Packs de Inteligencia Artificial (Cursos Ya).')"
+              <button type="button" onclick="openWhatsApp('Hola Zona Nueve! Quiero adquirir los Packs de Inteligencia Artificial (Cursos Ya).')"
                       class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold text-sm transition flex items-center justify-center gap-2">
                 <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir por WhatsApp
               </button>
@@ -559,7 +546,7 @@
               <div class="flex items-center gap-2 text-xs text-purple-300 mb-5 bg-purple-500/10 p-2.5 rounded-lg">
                 <i data-lucide="cloud" class="w-4 h-4 shrink-0"></i> Entrega inmediata por Google Drive
               </div>
-              <button onclick="openWhatsApp('Hola Zona Nueve! Quiero adquirir el Pack de Bisutería (Cursos Ya).')"
+              <button type="button" onclick="openWhatsApp('Hola Zona Nueve! Quiero adquirir el Pack de Bisutería (Cursos Ya).')"
                       class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
                 <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir por WhatsApp
               </button>
@@ -568,7 +555,7 @@
         </div>
       </div>
 
-      <!-- PESTAÑA 4: APPS & CUENTAS (CONSULTA DE STOCK Y PRECIO) -->
+      <!-- PESTAÑA 4: APPS & CUENTAS -->
       <div id="tab-apps" class="tab-panel">
         <div class="max-w-5xl mx-auto">
           <div class="glass rounded-2xl p-4 sm:p-5 mb-6 border border-purple-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -576,20 +563,14 @@
               <h3 class="font-display font-bold text-lg text-white">Seleccioná las apps que te interesan</h3>
               <p class="text-xs sm:text-sm text-gray-400">Tocá una o varias plataformas y consultá stock y precio del día por WhatsApp en un solo mensaje.</p>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="clearSelectedApps()"
-                      class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-gray-300 transition">
-                Limpiar selección
-              </button>
-            </div>
+            <button type="button" onclick="clearSelectedApps()"
+                    class="shrink-0 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-gray-300 transition">
+              Limpiar selección
+            </button>
           </div>
 
-          <!-- Grid dinámico de apps seleccionables -->
-          <div id="selectable-apps-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 mb-6">
-            <!-- Se renderiza con JS -->
-          </div>
+          <div id="selectable-apps-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 mb-6"></div>
 
-          <!-- Resumen y botón de consulta -->
           <div id="apps-quote-bar" class="glass-card rounded-2xl p-4 sm:p-5 border border-emerald-500/30 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             <div>
               <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-1">
@@ -609,7 +590,75 @@
       </div>
     </section>
 
-    <!-- 5. CARRUSEL DE 30 OPINIONES REALISTAS DE CLIENTES -->
+    <!-- 5. BIBLIOTECA: PEDÍ TU LIBRO DIGITAL -->
+    <section id="biblioteca" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-20">
+      <div class="combo-shell rounded-3xl p-5 sm:p-8 lg:p-10">
+        <!-- Encabezado -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Biblioteca Digital Zona 9
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
+              Pedí tu <span class="bg-gradient-to-r from-amber-300 via-purple-400 to-emerald-400 bg-clip-text text-transparent">libro digital</span>
+            </h2>
+            <p class="text-gray-300 text-sm sm:text-base max-w-2xl">
+              Descargá tus títulos favoritos en formato <strong class="text-emerald-400">PDF</strong> o <strong class="text-purple-300">EPUB</strong>. Entrega directa por WhatsApp para leer en el celu, tablet, PC o e-reader.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="books-prev" aria-label="Libro anterior"
+                    class="w-10 h-10 rounded-xl glass border border-white/15 hover:border-amber-400 text-gray-200 flex items-center justify-center transition">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button type="button" id="books-next" aria-label="Siguiente libro"
+                    class="w-10 h-10 rounded-xl glass border border-white/15 hover:border-amber-400 text-gray-200 flex items-center justify-center transition">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Carrusel de Recomendados -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i> Recomendados
+            </h3>
+            <span class="text-xs text-gray-400">Deslizá para ver más →</span>
+          </div>
+          <div id="books-carousel" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-3 snap-x snap-mandatory"></div>
+        </div>
+
+        <!-- Formulario para pedir cualquier libro -->
+        <div class="rounded-2xl bg-[#0b0b14]/95 border border-purple-500/35 p-5 sm:p-6 shadow-xl">
+          <h3 class="font-display font-bold text-lg sm:text-xl text-white mb-1 flex items-center gap-2">
+            <i data-lucide="search" class="w-5 h-5 text-emerald-400"></i> ¿Buscás otro libro? Pedilo a pedido
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-400 mb-5">
+            Escribí el título y elegí si lo preferís en PDF o EPUB. Te confirmamos disponibilidad y precio al instante.
+          </p>
+
+          <form id="book-request-form" class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+            <input id="book-title-input" type="text" required placeholder="Título del libro (ej: Hábitos Atómicos)"
+                   class="md:col-span-4 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-purple-400 transition" />
+            <input id="book-author-input" type="text" placeholder="Autor (opcional)"
+                   class="md:col-span-3 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-purple-400 transition" />
+            <select id="book-format-select" aria-label="Formato del libro"
+                    class="md:col-span-2 px-4 py-3 rounded-xl bg-[#0d0d16] border border-purple-500/35 text-sm text-white focus:outline-none focus:border-emerald-400 cursor-pointer">
+              <option value="PDF">Formato: PDF</option>
+              <option value="EPUB">Formato: EPUB</option>
+            </select>
+            <button type="submit"
+                    class="md:col-span-3 py-3 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-gray-950 font-display font-extrabold text-sm shadow-neon-emerald transition flex items-center justify-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4 fill-current"></i> Pedir por WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CARRUSEL DE 30 OPINIONES -->
     <section id="opiniones" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
@@ -624,26 +673,22 @@
           </p>
         </div>
 
-        <!-- Controles del carrusel -->
         <div class="flex items-center gap-2 shrink-0">
-          <button id="reviews-prev" aria-label="Anterior opinión"
+          <button type="button" id="reviews-prev" aria-label="Anterior opinión"
                   class="w-10 h-10 rounded-xl glass border border-white/15 hover:border-purple-400 text-gray-200 flex items-center justify-center transition">
             <i data-lucide="chevron-left" class="w-5 h-5"></i>
           </button>
-          <button id="reviews-next" aria-label="Siguiente opinión"
+          <button type="button" id="reviews-next" aria-label="Siguiente opinión"
                   class="w-10 h-10 rounded-xl glass border border-white/15 hover:border-purple-400 text-gray-200 flex items-center justify-center transition">
             <i data-lucide="chevron-right" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
 
-      <!-- Track horizontal -->
-      <div id="reviews-carousel" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-3 snap-x snap-mandatory">
-        <!-- Renderizado dinámicamente vía JS (30 testimonios) -->
-      </div>
+      <div id="reviews-carousel" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-3 snap-x snap-mandatory"></div>
     </section>
 
-    <!-- 6. CÓMO FUNCIONA (3 PASOS) -->
+    <!-- 7. CÓMO FUNCIONA -->
     <section class="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto mb-20">
       <div class="text-center mb-10">
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-2">
@@ -654,8 +699,8 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="glass-card rounded-3xl p-6 text-center">
           <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/30 text-purple-300 font-display font-black text-xl flex items-center justify-center mx-auto mb-4">1</div>
-          <h3 class="font-display font-bold text-lg text-white mb-2">Elegí tu plan</h3>
-          <p class="text-sm text-gray-400">Seleccioná la app, duración y cantidad de dispositivos en nuestro catálogo.</p>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Elegí tu plan o combo</h3>
+          <p class="text-sm text-gray-400">Seleccioná la app, duración y cantidad de dispositivos (o armá tu combo con 5% o 10% OFF).</p>
         </div>
         <div class="glass-card rounded-3xl p-6 text-center">
           <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-display font-black text-xl flex items-center justify-center mx-auto mb-4">2</div>
@@ -670,7 +715,7 @@
       </div>
     </section>
 
-    <!-- 7. PREGUNTAS FRECUENTES -->
+    <!-- 8. PREGUNTAS FRECUENTES -->
     <section id="faq" class="px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto mb-24">
       <div class="text-center mb-10">
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-2">
@@ -681,7 +726,7 @@
 
       <div class="space-y-3" id="faq-container">
         <div class="accordion-item glass rounded-2xl overflow-hidden border border-white/10">
-          <button class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-white hover:text-purple-300 transition">
+          <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-white hover:text-purple-300 transition">
             <span>¿En qué dispositivos funcionan las apps de TV?</span>
             <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-purple-400 transition-transform duration-300 shrink-0"></i>
           </button>
@@ -693,7 +738,7 @@
         </div>
 
         <div class="accordion-item glass rounded-2xl overflow-hidden border border-white/10">
-          <button class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-white hover:text-purple-300 transition">
+          <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-white hover:text-purple-300 transition">
             <span>¿Incluye soporte técnico?</span>
             <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-purple-400 transition-transform duration-300 shrink-0"></i>
           </button>
@@ -705,7 +750,7 @@
         </div>
 
         <div class="accordion-item glass rounded-2xl overflow-hidden border border-white/10">
-          <button class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-white hover:text-purple-300 transition">
+          <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-white hover:text-purple-300 transition">
             <span>¿Qué medios de pago aceptan?</span>
             <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-purple-400 transition-transform duration-300 shrink-0"></i>
           </button>
@@ -717,7 +762,7 @@
         </div>
 
         <div class="accordion-item glass rounded-2xl overflow-hidden border border-white/10">
-          <button class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-white hover:text-purple-300 transition">
+          <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-medium text-white hover:text-purple-300 transition">
             <span>¿Cómo funcionan las demos o pruebas gratis?</span>
             <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-purple-400 transition-transform duration-300 shrink-0"></i>
           </button>
@@ -731,7 +776,7 @@
     </section>
   </main>
 
-  <!-- 8. FOOTER -->
+  <!-- 9. FOOTER -->
   <footer class="border-t border-white/10 bg-[#07070c] py-10 px-4 sm:px-6">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
       <div class="flex flex-col sm:flex-row items-center gap-3.5">
@@ -772,10 +817,10 @@
       </div>
 
       <div class="flex flex-col items-center md:items-end gap-2">
-        <button onclick="openWhatsApp('Hola Zona Nueve! Tengo una consulta.')" class="text-sm text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-1.5">
+        <button type="button" onclick="openWhatsApp('Hola Zona Nueve! Tengo una consulta.')" class="text-sm text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-1.5">
           <i data-lucide="message-circle" class="w-4 h-4"></i> Contactar por WhatsApp
         </button>
-        <button onclick="openWhatsAppModal()" class="text-xs text-purple-300 hover:text-purple-200 font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition">
+        <button type="button" onclick="openWhatsAppModal()" class="text-xs text-purple-300 hover:text-purple-200 font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition">
           <i data-lucide="settings" class="w-3.5 h-3.5"></i> Cambiar N° WhatsApp
         </button>
         <p class="text-[11px] text-gray-500">
@@ -787,12 +832,12 @@
 
   <!-- BOTÓN FLOTANTE DE WHATSAPP -->
   <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2.5">
-    <button onclick="openWhatsAppModal()" aria-label="Cambiar número de WhatsApp" title="Cambiar N° WhatsApp"
-            class="w-10 h-10 rounded-full glass border border-white/15 hover:border-purple-400/60 text-gray-300 hover:text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-lg">
+    <button type="button" onclick="openWhatsAppModal()" aria-label="Cambiar número de WhatsApp" title="Cambiar N° WhatsApp"
+            class="w-10 h-10 rounded-full glass border border-white/15 hover:border-purple-400/60 text-gray-300 hover:text-white flex items-center justify-center transition-transform hover:scale-105 active:scale-95 shadow-lg">
       <i data-lucide="settings" class="w-4 h-4"></i>
     </button>
-    <button onclick="openWhatsApp('Hola Zona Nueve! Quiero info sobre sus servicios y promociones.')" aria-label="Escribir por WhatsApp"
-            class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-gray-950 shadow-neon-emerald flex items-center justify-center transition-all hover:scale-110 active:scale-95 group relative">
+    <button type="button" onclick="openWhatsApp('Hola Zona Nueve! Quiero info sobre sus servicios y combos.')" aria-label="Escribir por WhatsApp"
+            class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-gray-950 shadow-neon-emerald flex items-center justify-center transition-transform hover:scale-110 active:scale-95 group relative">
       <i data-lucide="message-circle" class="w-7 h-7 fill-current"></i>
       <span class="absolute right-16 bg-[#11111a] border border-white/10 text-white text-xs font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
         ¡Escribinos ahora!
@@ -813,7 +858,7 @@
             <p class="text-xs text-gray-400">Se aplica a todos los botones de la web</p>
           </div>
         </div>
-        <button onclick="closeWhatsAppModal()" aria-label="Cerrar" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition">
+        <button type="button" onclick="closeWhatsAppModal()" aria-label="Cerrar" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -835,11 +880,11 @@
       </div>
 
       <div class="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5">
-        <button onclick="closeWhatsAppModal()" type="button"
+        <button type="button" onclick="closeWhatsAppModal()"
                 class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 text-sm font-medium transition">
           Cancelar
         </button>
-        <button onclick="saveWhatsAppNumber()" type="button"
+        <button type="button" onclick="saveWhatsAppNumber()"
                 class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 text-sm font-semibold shadow-neon-emerald transition flex items-center justify-center gap-2">
           <i data-lucide="check" class="w-4 h-4"></i> Guardar y aplicar
         </button>
@@ -854,15 +899,15 @@
   </div>
 
   <script>
-    /* ================= WHATSAPP CONFIG ================= */
+    /* ================= UTILIDADES & WHATSAPP ================= */
     const DEFAULT_WHATSAPP_NUMBER = "";
     const WSP_STORAGE_KEY = "zona9_whatsapp_number";
     let pendingWhatsAppMessage = null;
     let toastTimer = null;
 
-    function sanitizeWhatsAppNumber(raw) {
-      return String(raw || '').replace(/\D/g, '');
-    }
+    const sanitizeWhatsAppNumber = (raw) => String(raw || '').replace(/\D/g, '');
+    const parseARS = (priceStr) => Number(String(priceStr || '0').replace(/[^\d]/g, '')) || 0;
+    const formatARS = (num) => '$' + Math.round(num).toLocaleString('es-AR');
 
     function getStoredWhatsAppNumber() {
       try {
@@ -874,7 +919,7 @@
     }
 
     let WHATSAPP_NUMBER = getStoredWhatsAppNumber() || DEFAULT_WHATSAPP_NUMBER;
-    function isUsingDefaultNumber() { return !getStoredWhatsAppNumber(); }
+    const isUsingDefaultNumber = () => !getStoredWhatsAppNumber();
 
     function updateWhatsAppUI() {
       const footerDisplay = document.getElementById('footer-wsp-display');
@@ -892,7 +937,7 @@
       toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
         toast.classList.remove('flex');
-      }, 3200);
+      }, 3000);
     }
 
     function updateModalPreview() {
@@ -916,7 +961,6 @@
       updateModalPreview();
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      lucide.createIcons();
       setTimeout(() => input.focus(), 50);
     }
 
@@ -966,8 +1010,16 @@
     /* ================= MENÚ MÓVIL & TABS ================= */
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+    mobileMenuBtn?.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      });
+    });
 
     function switchTab(tabName) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -980,7 +1032,7 @@
       });
     }
 
-    /* ================= CATÁLOGO STREAMING (15 APPS) ================= */
+    /* ================= DATOS: CATÁLOGO STREAMING (15 APPS) ================= */
     const streamingApps = [
       {
         id: 'mia-tv', name: 'Mia TV Digital', category: 'tv',
@@ -1170,6 +1222,153 @@
       }
     ];
 
+    /* ================= ARMA TU COMBO TV DIGITAL ================= */
+    const comboSelection = new Map(); // appId -> planIndex
+
+    function renderComboBuilder() {
+      const grid = document.getElementById('combo-builder-grid');
+      if (!grid) return;
+
+      grid.innerHTML = streamingApps.map(app => {
+        const isSelected = comboSelection.has(app.id);
+        const chosenIdx = isSelected ? comboSelection.get(app.id) : 0;
+        const plan = app.plans[chosenIdx] || app.plans[0];
+
+        const optionsHtml = app.plans.map((p, idx) =>
+          `<option value="${idx}" ${idx === chosenIdx ? 'selected' : ''} class="bg-[#11111a] text-white">${p.label} — ${p.price}</option>`
+        ).join('');
+
+        return `
+          <div class="rounded-2xl p-4 border transition-all flex flex-col gap-3 ${
+            isSelected
+              ? 'bg-purple-600/15 border-emerald-400 ring-1 ring-emerald-400/50 shadow-neon-emerald'
+              : 'bg-[#0e0e18]/85 border-white/10 hover:border-purple-500/50'
+          }">
+            <button type="button" onclick="toggleComboItem('${app.id}')" class="w-full text-left flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-black/40 border border-white/10 flex items-center justify-center shrink-0">
+                  <i data-lucide="${app.icon}" class="w-4 h-4 ${app.iconClass}"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="font-display font-bold text-sm text-white truncate">${app.name}</p>
+                  <p class="text-xs font-mono text-emerald-400 font-semibold">${plan.price}</p>
+                </div>
+              </div>
+              <div class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition ${
+                isSelected ? 'bg-emerald-500 border-emerald-400 text-gray-950' : 'border-white/25 bg-black/30'
+              }">
+                ${isSelected ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' : ''}
+              </div>
+            </button>
+
+            <select aria-label="Plan de ${app.name}" onchange="changeComboPlan('${app.id}', this.value)"
+                    class="w-full px-3 py-2 rounded-xl bg-[#090910] border border-white/10 text-xs text-gray-200 focus:outline-none focus:border-purple-400 cursor-pointer">
+              ${optionsHtml}
+            </select>
+          </div>
+        `;
+      }).join('');
+
+      updateComboSummary();
+    }
+
+    function toggleComboItem(appId) {
+      if (comboSelection.has(appId)) comboSelection.delete(appId);
+      else comboSelection.set(appId, 0);
+      renderComboBuilder();
+      lucide.createIcons();
+    }
+
+    function changeComboPlan(appId, planIndex) {
+      comboSelection.set(appId, Number(planIndex) || 0);
+      renderComboBuilder();
+      lucide.createIcons();
+    }
+
+    function clearCombo() {
+      comboSelection.clear();
+      renderComboBuilder();
+      lucide.createIcons();
+    }
+
+    function updateComboSummary() {
+      const count = comboSelection.size;
+      let subtotal = 0;
+      const summaryItems = [];
+
+      comboSelection.forEach((planIdx, appId) => {
+        const app = streamingApps.find(a => a.id === appId);
+        if (!app) return;
+        const plan = app.plans[planIdx] || app.plans[0];
+        subtotal += parseARS(plan.price);
+        summaryItems.push(`${app.name} (${plan.label})`);
+      });
+
+      let discountRate = 0;
+      let badgeText = 'Elegí 2 apps para 5% OFF o 3+ para 10% OFF';
+      let badgeClass = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30';
+
+      if (count === 2) {
+        discountRate = 0.05;
+        badgeText = '🎉 ¡5% OFF aplicado por llevar 2 apps!';
+        badgeClass = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35';
+      } else if (count >= 3) {
+        discountRate = 0.10;
+        badgeText = '🔥 ¡10% OFF aplicado por llevar 3 o más apps!';
+        badgeClass = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/35';
+      }
+
+      const discountAmt = subtotal * discountRate;
+      const total = subtotal - discountAmt;
+
+      document.getElementById('combo-count').textContent = count;
+      const badgeEl = document.getElementById('combo-badge');
+      badgeEl.textContent = badgeText;
+      badgeEl.className = badgeClass;
+
+      document.getElementById('combo-selected-list').textContent = count > 0
+        ? summaryItems.join(' • ')
+        : 'Tocá las tarjetas de arriba para armar tu combo personalizado.';
+
+      document.getElementById('combo-subtotal').textContent = formatARS(subtotal);
+      document.getElementById('combo-discount-pct').textContent = Math.round(discountRate * 100) + '%';
+      document.getElementById('combo-discount-amt').textContent = '-' + formatARS(discountAmt);
+      document.getElementById('combo-total').textContent = formatARS(total);
+
+      const sendBtn = document.getElementById('combo-send-btn');
+      if (sendBtn) sendBtn.disabled = count === 0;
+    }
+
+    function sendComboWhatsApp() {
+      if (comboSelection.size === 0) return;
+      let subtotal = 0;
+      const lines = [];
+
+      comboSelection.forEach((planIdx, appId) => {
+        const app = streamingApps.find(a => a.id === appId);
+        if (!app) return;
+        const plan = app.plans[planIdx] || app.plans[0];
+        subtotal += parseARS(plan.price);
+        lines.push(`• ${app.name} — ${plan.label} (${plan.price})`);
+      });
+
+      const count = comboSelection.size;
+      const rate = count >= 3 ? 0.10 : (count === 2 ? 0.05 : 0);
+      const pct = Math.round(rate * 100);
+      const discountAmt = subtotal * rate;
+      const total = subtotal - discountAmt;
+
+      const msg =
+        `Hola Zona Nueve! Armé este *Combo TV Digital* desde la web:\n\n` +
+        lines.join('\n') +
+        `\n\nSubtotal: ${formatARS(subtotal)}` +
+        (pct > 0 ? `\nDescuento (${pct}% OFF): -${formatARS(discountAmt)}` : '') +
+        `\n*Total a pagar: ${formatARS(total)}*`;
+
+      openWhatsApp(msg);
+    }
+
+    /* ================= RENDER CATÁLOGO STREAMING ================= */
     let activeStreamingFilter = 'all';
     let streamingSearchQuery = '';
 
@@ -1199,7 +1398,6 @@
 
         return `
           <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
-            <!-- Cabecera visual -->
             <div class="h-20 bg-gradient-to-r ${app.banner} px-5 flex items-center justify-between border-b border-white/10">
               <span class="px-3 py-1 rounded-full text-xs font-bold ${app.badgeClass}">${app.badge}</span>
               <div class="w-10 h-10 rounded-xl bg-black/30 border border-white/10 flex items-center justify-center">
@@ -1225,7 +1423,7 @@
               </div>
 
               <div class="space-y-2">
-                <button onclick="contractApp('${app.id}')"
+                <button type="button" onclick="contractApp('${app.id}')"
                         class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold text-sm transition flex items-center justify-center gap-2">
                   <i data-lucide="message-circle" class="w-4 h-4"></i> Contratar por WhatsApp
                 </button>
@@ -1238,8 +1436,6 @@
           </article>
         `;
       }).join('');
-
-      lucide.createIcons();
     }
 
     function updateAppPlan(appId, planIndex) {
@@ -1273,6 +1469,7 @@
     searchInput?.addEventListener('input', (e) => {
       streamingSearchQuery = e.target.value.trim().toLowerCase();
       renderStreamingCatalog();
+      lucide.createIcons();
     });
 
     const filtersContainer = document.getElementById('streaming-filters');
@@ -1285,6 +1482,7 @@
       });
       btn.className = "filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white transition";
       renderStreamingCatalog();
+      lucide.createIcons();
     });
 
     function resetStreamingFilters() {
@@ -1297,6 +1495,7 @@
           : "filter-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition";
       });
       renderStreamingCatalog();
+      lucide.createIcons();
     }
 
     /* ================= APPS & CUENTAS SELECCIONABLES ================= */
@@ -1353,21 +1552,19 @@
       }).join('');
 
       updateSelectedAppsUI();
-      lucide.createIcons();
     }
 
     function toggleSelectApp(appId) {
-      if (selectedApps.has(appId)) {
-        selectedApps.delete(appId);
-      } else {
-        selectedApps.add(appId);
-      }
+      if (selectedApps.has(appId)) selectedApps.delete(appId);
+      else selectedApps.add(appId);
       renderSelectableApps();
+      lucide.createIcons();
     }
 
     function clearSelectedApps() {
       selectedApps.clear();
       renderSelectableApps();
+      lucide.createIcons();
     }
 
     function updateSelectedAppsUI() {
@@ -1376,12 +1573,9 @@
       if (!countEl || !previewEl) return;
 
       countEl.textContent = selectedApps.size;
-      if (selectedApps.size === 0) {
-        previewEl.textContent = 'Elegí una o más apps de la lista para consultar disponibilidad y valor.';
-      } else {
-        const names = onDemandApps.filter(a => selectedApps.has(a.id)).map(a => a.name);
-        previewEl.textContent = names.join(', ');
-      }
+      previewEl.textContent = selectedApps.size === 0
+        ? 'Elegí una o más apps de la lista para consultar disponibilidad y valor.'
+        : onDemandApps.filter(a => selectedApps.has(a.id)).map(a => a.name).join(', ');
     }
 
     function consultSelectedApps() {
@@ -1393,10 +1587,203 @@
       openWhatsApp(`Hola Zona Nueve! Quiero consultar stock y precio actualizado de: ${names}.`);
     }
 
-    /* ================= 30 OPINIONES REALISTAS DE CLIENTES ================= */
+    /* ================= BIBLIOTECA DIGITAL & CARRUSEL (AUTO PORTADA + PRÓLOGO) ================= */
+    const BOOKS_CACHE_KEY = 'zona9_books_meta_cache_v1';
+
+    let recommendedBooks = [
+      { id: 'dia-mas-largo', title: 'El día más largo del año', author: 'Cecilia Digregorio', price: 'Consultar', tag: 'Novela', cover: '1001137009.jpg', prologo: '' },
+      { id: 'made-in-lanus', title: 'Made in Lanús', author: 'Nelly Fernández Tiscornia', price: 'Consultar', tag: 'Teatro / Clásico AR', cover: '1001137012.jpg', prologo: '' },
+      { id: 'en-agosto-nos-vemos', title: 'En agosto nos vemos', author: 'Gabriel García Márquez', price: 'Consultar', tag: 'Ficción', cover: '1001137015.jpg', prologo: '' },
+      { id: 'cuentos-raros', title: 'Cuentos raros e inquietantes', author: 'Ilust. Marcelo Orsi Blanco', price: 'Consultar', tag: 'Cuentos', cover: '1001137018.jpg', prologo: '' },
+      { id: 'aladino', title: 'Aladino y la lámpara maravillosa', author: 'Cuento oriental / Leicia Gotlibowski', price: 'Consultar', tag: 'Clásico / Infantil', cover: '1001137021.jpg', prologo: '' },
+      { id: 'todo-vuelve', title: 'Todo vuelve', author: 'Juan Gómez-Jurado', price: '$500', tag: 'Thriller • Oferta', cover: '1001121662.png', prologo: '' },
+      { id: 'madre-muerto', title: 'Me alegro de que mi madre haya muerto', author: 'Jennette McCurdy', price: '$500', tag: 'Biografía • Oferta', cover: '1001121663.png', prologo: '' },
+      { id: 'afirmaciones', title: 'Afirmaciones', author: 'Louise L. Hay', price: '$500', tag: 'Autoayuda • Oferta', cover: '1001121661.png', prologo: '' },
+      { id: 'amate-a-ti-mismo', title: 'Ámate a ti mismo: cambiarás tu vida', author: 'Louise L. Hay', price: '$500', tag: 'Autoayuda • Oferta', cover: '1001121660.png', prologo: '' },
+      { id: 'segunda-guerra', title: 'Atlas ilustrado de la Segunda Guerra Mundial', author: 'Susaeta', price: '$700', tag: 'Historia • Oferta', cover: '1001110819.png', prologo: '' }
+    ];
+
+    function getBooksCache() {
+      try {
+        return JSON.parse(localStorage.getItem(BOOKS_CACHE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveBooksCache(cache) {
+      try {
+        localStorage.setItem(BOOKS_CACHE_KEY, JSON.stringify(cache));
+      } catch {}
+    }
+
+    function limpiarYRecortarPrologo(texto, max = 135) {
+      if (!texto) return 'Sin prólogo disponible.';
+      const limpio = String(texto).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+      if (limpio.length <= max) return limpio;
+      return limpio.slice(0, max).trim() + '...';
+    }
+
+    async function obtenerDatosLibroWeb(titulo, autor = '') {
+      const cache = getBooksCache();
+      const cacheKey = `${titulo}|${autor}`.toLowerCase().trim();
+      if (cache[cacheKey]) return cache[cacheKey];
+
+      const query = encodeURIComponent(`${titulo} ${autor}`.trim());
+      const url = `https://www.googleapis.com/books/v1/volumes?q=${query}&maxResults=1`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        const info = data.items?.[0]?.volumeInfo;
+
+        const thumb = info?.imageLinks?.thumbnail || info?.imageLinks?.smallThumbnail || null;
+        const coverUrl = thumb
+          ? thumb.replace('http://', 'https://').replace('zoom=1', 'zoom=2')
+          : null;
+
+        const prologo = info?.description
+          ? limpiarYRecortarPrologo(info.description, 135)
+          : 'Sin prólogo disponible.';
+
+        const result = { coverUrl, prologo };
+        cache[cacheKey] = result;
+        saveBooksCache(cache);
+        return result;
+      } catch (err) {
+        console.warn('No se pudo obtener datos de Google Books para:', titulo, err);
+        return { coverUrl: null, prologo: 'Sin prólogo disponible.' };
+      }
+    }
+
+    async function enriquecerBiblioteca() {
+      let huboCambios = false;
+      for (const book of recommendedBooks) {
+        if (!book.prologo || !book.webCover) {
+          const { coverUrl, prologo } = await obtenerDatosLibroWeb(book.title, book.author);
+          if (!book.webCover && coverUrl) {
+            book.webCover = coverUrl;
+            huboCambios = true;
+          }
+          if (!book.prologo) {
+            book.prologo = prologo;
+            huboCambios = true;
+          }
+        }
+      }
+      if (huboCambios) {
+        renderBooksCarousel();
+        lucide.createIcons();
+      }
+    }
+
+    async function agregarLibro(nuevoLibro) {
+      const { coverUrl, prologo } = await obtenerDatosLibroWeb(nuevoLibro.title, nuevoLibro.author || '');
+      const libroCompleto = {
+        id: nuevoLibro.id || 'libro-' + Date.now(),
+        title: nuevoLibro.title,
+        author: nuevoLibro.author || 'Autor desconocido',
+        price: nuevoLibro.price || 'Consultar',
+        tag: nuevoLibro.tag || 'Nuevo',
+        cover: nuevoLibro.cover || coverUrl || '',
+        webCover: coverUrl || '',
+        prologo: nuevoLibro.prologo || prologo
+      };
+      recommendedBooks.unshift(libroCompleto);
+      renderBooksCarousel();
+      lucide.createIcons();
+    }
+
+    function handleBookImgError(imgEl, webCover) {
+      if (webCover && imgEl.dataset.fallbackTried !== '1') {
+        imgEl.dataset.fallbackTried = '1';
+        imgEl.src = webCover;
+        return;
+      }
+      imgEl.style.display = 'none';
+      imgEl.nextElementSibling?.classList.remove('hidden');
+    }
+
+    function renderBooksCarousel() {
+      const container = document.getElementById('books-carousel');
+      if (!container) return;
+
+      container.innerHTML = recommendedBooks.map(book => {
+        const srcInicial = book.cover || book.webCover || '';
+        const prologoTexto = book.prologo || 'Cargando prólogo...';
+        return `
+        <article class="snap-start shrink-0 w-[235px] sm:w-[255px] glass-card rounded-3xl overflow-hidden flex flex-col border border-white/10">
+          <div class="relative aspect-[3/4] bg-gradient-to-br from-purple-900/50 via-[#121220] to-emerald-950/40 overflow-hidden">
+            <img src="${srcInicial}" alt="${book.title}" loading="lazy"
+                 onerror="handleBookImgError(this, '${book.webCover || ''}')"
+                 class="w-full h-full object-cover transition-transform duration-300 hover:scale-105 ${srcInicial ? '' : 'hidden'}" />
+            <div class="${srcInicial ? 'hidden' : ''} absolute inset-0 flex flex-col items-center justify-center p-5 text-center">
+              <i data-lucide="book-open" class="w-10 h-10 text-purple-300 mb-3"></i>
+              <p class="font-display font-bold text-sm text-white leading-snug">${book.title}</p>
+            </div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-bold text-amber-300">
+              ${book.tag}
+            </span>
+            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-emerald-500 text-gray-950 font-display font-black text-xs shadow-lg">
+              ${book.price}
+            </span>
+          </div>
+
+          <div class="p-4 flex flex-col flex-1 gap-3">
+            <div class="flex-1">
+              <h4 class="font-display font-bold text-sm sm:text-base text-white leading-snug line-clamp-2">${book.title}</h4>
+              <p class="text-xs text-gray-400 mt-0.5 truncate">${book.author}</p>
+              <p class="text-[11px] text-gray-300/80 mt-2 leading-relaxed line-clamp-3">${prologoTexto}</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <select id="book-fmt-${book.id}" aria-label="Formato para ${book.title}"
+                      class="w-24 px-2.5 py-2 rounded-xl bg-[#090910] border border-white/15 text-xs font-semibold text-gray-200 focus:outline-none focus:border-purple-400">
+                <option value="PDF">PDF</option>
+                <option value="EPUB">EPUB</option>
+              </select>
+              <button type="button" onclick="orderRecommendedBook('${book.id}')"
+                      class="flex-1 py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-bold text-xs transition flex items-center justify-center gap-1.5">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5 fill-current"></i> Pedir
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join('');
+    }
+
+    function orderRecommendedBook(bookId) {
+      const book = recommendedBooks.find(b => b.id === bookId);
+      if (!book) return;
+      const fmtEl = document.getElementById(`book-fmt-${bookId}`);
+      const format = fmtEl ? fmtEl.value : 'PDF';
+      const priceText = book.price !== 'Consultar' ? ` (${book.price})` : '';
+      openWhatsApp(`Hola Zona 9! Quiero pedir el libro digital *"${book.title}"* de ${book.author}${priceText} en formato *${format}*.`);
+    }
+
+    document.getElementById('book-request-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('book-title-input')?.value.trim();
+      const author = document.getElementById('book-author-input')?.value.trim();
+      const format = document.getElementById('book-format-select')?.value || 'PDF';
+      if (!title) return;
+      const authorText = author ? ` de ${author}` : '';
+      openWhatsApp(`Hola Zona 9! Quiero pedir el libro digital *"${title}"*${authorText} en formato *${format}*. ¿Lo tienen disponible?`);
+    });
+
+    const booksTrack = document.getElementById('books-carousel');
+    document.getElementById('books-prev')?.addEventListener('click', () => {
+      booksTrack?.scrollBy({ left: -275, behavior: 'smooth' });
+    });
+    document.getElementById('books-next')?.addEventListener('click', () => {
+      booksTrack?.scrollBy({ left: 275, behavior: 'smooth' });
+    });
+
+    /* ================= 30 OPINIONES ================= */
     const clientReviews = [
       { name: "Martín G.", city: "Córdoba", service: "ATLANTUN TV", text: "Pasé a ATLANTUN TV con los 15 días de regalo y la verdad anda impecable, cero cortes en los partidos." },
-      { name: "Lucía F.", city: "Rosario", service: "Combo Finde", text: "Compré el combo Future + TV Go y en menos de 10 minutos ya lo tenía andando en el Smart TV y en el celu." },
+      { name: "Lucía F.", city: "Rosario", service: "Combo TV Digital", text: "Armé mi combo de Future + TV Go con descuento y en menos de 10 minutos ya lo tenía andando en el Smart TV y en el celu." },
       { name: "Ezequiel R.", city: "Santa Fe", service: "Miacine", text: "Pedí la prueba gratis de Miacine, me encantó el catálogo de películas y al toque renové por 90 días." },
       { name: "Camila T.", city: "CABA", service: "Stella TV", text: "Stella TV es otra cosa, la imagen HD se ve súper nítida. Muy buena atención para instalarlo." },
       { name: "Nicolás M.", city: "Mendoza", service: "Internet Claro", text: "Al principio dudaba con el internet móvil, pero me guiaron paso a paso y ahora navego todo el día sin gastar saldo." },
@@ -1471,7 +1858,6 @@
       }).join('');
     }
 
-    // Controles y auto-avance del carrusel
     const reviewsTrack = document.getElementById('reviews-carousel');
     let autoScrollTimer = null;
 
@@ -1514,8 +1900,11 @@
     });
 
     /* ================= INICIALIZACIÓN ================= */
+    renderComboBuilder();
     renderStreamingCatalog();
     renderSelectableApps();
+    renderBooksCarousel();
+    enriquecerBiblioteca();
     renderReviewsCarousel();
     lucide.createIcons();
     startReviewsAutoScroll();
